@@ -15,59 +15,63 @@
 }
 
 .np-demo-head {
-  border-bottom: 2px solid var(--np-ink);
+  border-bottom: 1px solid var(--np-line);
   padding-bottom: 10px;
   margin-bottom: 16px;
 }
 
 .np-demo-title {
   font-family: var(--np-display);
-  font-size: 1.9em;
-  font-weight: 700;
-  line-height: 1.1;
+  font-size: var(--fs-h1);
+  font-weight: var(--np-display-heavy);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--np-display-tracking);
   color: var(--np-ink);
 }
 
 .np-demo-desc {
   font-family: var(--np-text);
-  font-size: 0.95em;
+  font-size: var(--fs-copy);
+  line-height: var(--lh-copy);
   color: var(--np-soft);
-  margin-top: 4px;
+  margin-top: var(--sp-1);
 }
 
 .np-btn,
 .np-tab {
   font-family: var(--np-text);
-  font-weight: 600;
+  font-weight: var(--np-ui-strong);
   color: var(--np-ink);
   background: var(--np-paper);
-  border: 1px solid var(--np-ink);
+  border: 1px solid var(--np-line);
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
+  border-radius: var(--np-radius-pill);
 }
 
-.np-btn {
-  padding: 8px 14px;
-  font-size: 0.8em;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
+// Same proportions as .black-button (Vercel Geist small button).
+.np-btn,
 .np-tab {
-  padding: 10px 6px;
-  font-size: 0.82em;
-  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px;
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  letter-spacing: normal;
 }
 
 .np-btn:hover,
 .np-tab:hover {
-  background: var(--np-btn-hover);
+  background: var(--np-accent-tint);
 }
 
 .np-btn.is-active,
 .np-tab.is-active {
   background: var(--np-ink);
   color: var(--np-paper);
+  border-color: var(--np-ink);
 }
 
 .np-tabs {
@@ -82,16 +86,7 @@
   text-align: center;
 }
 
-.np-field {
-  padding: 8px 10px;
-  font-family: var(--np-text);
-  font-size: 0.9em;
-  color: var(--np-ink);
-  background: var(--np-paper);
-  border: 1px solid var(--np-ink);
-  border-radius: 0;
-  cursor: pointer;
-}
+// .np-field selects use the shared select component (_components.scss).
 
 .np-check {
   display: inline-flex;
@@ -102,16 +97,19 @@
 }
 
 .np-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
   accent-color: var(--np-accent);
 }
 
 .np-hint {
   font-family: var(--np-text);
-  font-size: 0.8em;
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
   color: var(--np-soft);
   text-align: center;
-  margin-top: 8px;
-  font-style: italic;
+  margin-top: var(--sp-2);
 }
 
 @media screen and (max-width: 900px) {

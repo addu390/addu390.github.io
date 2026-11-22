@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" style="background: transparent; background-color: transparent; " xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1000px" height="250px" viewBox="0 0 1000 250"><style id="np-theme">:root:has(#dark:target){color-scheme:dark;fill:#ededed;color:#ededed;--np-c-000000:#ededed;--np-l-000000:#8f8f8f;--np-l-cee4cd:#2c3c2b;--np-l-d5e8d4:#293929;--np-l-eaf3e9:#232e21;--np-l-ffffff:#1f1f1f;}:root:has(#dark:target) [fill="#000000"]{fill:var(--np-l-000000)}:root:has(#dark:target) [fill="#cee4cd"]{fill:var(--np-l-cee4cd)}:root:has(#dark:target) [fill="#d5e8d4"]{fill:var(--np-l-d5e8d4)}:root:has(#dark:target) [fill="#eaf3e9"]{fill:var(--np-l-eaf3e9)}:root:has(#dark:target) [fill="#ffffff"]{fill:var(--np-l-ffffff)}:root:has(#dark:target) [stroke="#000000"]{stroke:var(--np-l-000000)}:root:has(#dark:target) text[fill="#000000"]{fill:var(--np-c-000000)}</style><g id="dark"/><defs/><g>
+
+<text x="500" y="28" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">Commit on a single server</text>
+<rect x="20" y="50" width="330" height="140" fill="#eaf3e9" stroke="#000000" pointer-events="all"/>
+<text x="34" y="72" fill="#000000" font-family="monospace" font-size="14px" text-anchor="start">events directory, written</text>
+<rect x="36" y="92" width="298" height="30" fill="#cee4cd" stroke="#000000" pointer-events="all"/>
+<text x="185.0" y="111.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">tmp_insert_202610_1_1_0</text>
+<rect x="36" y="136" width="298" height="30" fill="#cee4cd" stroke="#000000" pointer-events="all"/>
+<text x="185.0" y="155.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">tmp_insert_202611_2_2_0</text>
+<rect x="390" y="60" width="220" height="110" fill="#ffffff" stroke="#000000" pointer-events="all"/>
+<text x="500.0" y="92.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">under the parts lock:</text>
+<text x="500.0" y="110.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">1 take block number</text>
+<text x="500.0" y="128.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">2 rename directory</text>
+<text x="500.0" y="146.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">3 mark part Active</text>
+<text x="500" y="192" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">block counter: 0 -&gt; 2</text>
+<path d="M 350 120 L 384.75 120.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 390 120 L 383 123.5 L 384.75 120 L 383 116.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 610 120 L 644.75 120.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 650 120 L 643 123.5 L 644.75 120 L 643 116.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<rect x="650" y="50" width="330" height="140" fill="#eaf3e9" stroke="#000000" pointer-events="all"/>
+<text x="664" y="72" fill="#000000" font-family="monospace" font-size="14px" text-anchor="start">events directory, committed</text>
+<rect x="666" y="92" width="298" height="30" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="815.0" y="111.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">202610_1_1_0, Active</text>
+<rect x="666" y="136" width="298" height="30" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="815.0" y="155.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">202611_2_2_0, Active</text>
+<text x="500" y="232" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">Each part commits on its own, with its own block number.</text>
+
+</g></svg>

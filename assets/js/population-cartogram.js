@@ -16,7 +16,27 @@
     var width = 1350 - margin.left - margin.right;
     var height = 750 - margin.top - margin.bottom;
     var strokeWidth = 0.5;
-    var BASE_FILL = "#ffffff", BASE_STROKE = "#e2ddd4", CELL_STROKE = "#1a1a1a";
+    // Board colours come from the site tokens (_sass/_tokens.scss) so the board follows the theme.
+    var BASE_FILL, BASE_STROKE, CELL_STROKE;
+    function readColors() {
+        BASE_FILL = npTheme.token("--np-pc-empty");
+        BASE_STROKE = npTheme.token("--np-pc-empty-line");
+        CELL_STROKE = npTheme.token("--np-pc-cell-line");
+    }
+    readColors();
+    // On a theme change, swap the old board colours for the new ones on existing cells.
+    document.addEventListener("themechange", function () {
+        var old = { fill: BASE_FILL, stroke: BASE_STROKE, cell: CELL_STROKE };
+        readColors();
+        var norm = function (c) { var d = document.createElement("div"); d.style.color = c; document.body.appendChild(d); var v = getComputedStyle(d).color; d.remove(); return v; };
+        var oldFill = norm(old.fill), oldStroke = norm(old.stroke), oldCell = norm(old.cell);
+        d3.selectAll("#container path").each(function () {
+            var cs = getComputedStyle(this), el = d3.select(this);
+            if (cs.fill === oldFill) el.style("fill", BASE_FILL);
+            if (cs.stroke === oldStroke) el.style("stroke", BASE_STROKE);
+            else if (cs.stroke === oldCell) el.style("stroke", CELL_STROKE);
+        });
+    });
     var cellAction = { Add: "Add", Remove: "Remove" };
     var cellPolygon = { Hexagon: "Hexagon", Square: "Square" };
     var outputFileType = { SVG: "SVG", GeoJSON: "GeoJSON", CSV: "CSV" };

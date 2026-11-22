@@ -1,0 +1,48 @@
+<script>
+  // Shared by canvas demos: read a design token, or make a translucent colour.
+  window.npTheme = {
+    token: function (name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    },
+    alpha: function (hex, a) {
+      var h = hex.replace('#', '');
+      if (h.length === 3) h = h.replace(/./g, '$&$&');
+      return 'rgba(' + parseInt(h.slice(0, 2), 16) + ',' + parseInt(h.slice(2, 4), 16) + ',' +
+        parseInt(h.slice(4, 6), 16) + ',' + a + ')';
+    },
+    // Giscus theme for the comments. Post pages set npTheme.commentCss from
+    // _includes/giscus/*.css (scripts/giscus_theme.py); Giscus gets it as a data: URL,
+    // which its frame can load on localhost and on the live site alike.
+    comments: function (theme) {
+      var name = theme === 'dark' ? 'dark' : 'light';
+      var css = window.npTheme.commentCss && window.npTheme.commentCss[name];
+      return css ? 'data:text/css;charset=utf-8,' + encodeURIComponent(css) : name;
+    }
+  };
+  // Runs before first paint: picks the theme (saved choice, else the OS setting)
+  // and, in dark mode, points SVG images at their dark palette (file.svg#dark,
+  // see scripts/svg_theme.py) as the parser inserts them.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var theme = saved === 'light' || saved === 'dark' ? saved
+      : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    if (theme !== 'dark' || !window.MutationObserver) return;
+    var mark = function (img) {
+      var src = img.getAttribute('src');
+      if (src && /\.svg$/i.test(src)) img.setAttribute('src', src + '#dark');
+    };
+    var observer = new MutationObserver(function (records) {
+      records.forEach(function (r) {
+        r.addedNodes.forEach(function (n) {
+          if (n.nodeType !== 1) return;
+          if (n.tagName === 'IMG') mark(n);
+          else if (n.querySelectorAll) n.querySelectorAll('img').forEach(mark);
+        });
+      });
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+    document.addEventListener('DOMContentLoaded', function () { observer.disconnect(); });
+  })();
+</script>

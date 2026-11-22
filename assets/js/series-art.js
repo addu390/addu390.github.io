@@ -152,6 +152,13 @@
       if (!svg) return;
       svg.removeAttribute("width");
       svg.removeAttribute("height");
+      // Inline art follows the page theme through currentColor (.np-series-art sets
+      // color to the ink token), so the image-only #dark palette is not needed here.
+      Array.prototype.forEach.call(svg.querySelectorAll("#np-theme, #dark"), function (n) { n.remove(); });
+      Array.prototype.forEach.call(svg.querySelectorAll("[fill='#161616'], [stroke='#161616']"), function (n) {
+        if (n.getAttribute("fill") === "#161616") n.setAttribute("fill", "currentColor");
+        if (n.getAttribute("stroke") === "#161616") n.setAttribute("stroke", "currentColor");
+      });
       svg.setAttribute("class", "np-series-svg");
       svg.setAttribute("aria-hidden", "true");
       var container = img.parentNode;

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" style="background: transparent; background-color: transparent; " xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1000px" height="364px" viewBox="0 0 1000 364"><style id="np-theme">:root:has(#dark:target){color-scheme:dark;fill:#ededed;color:#ededed;--np-c-000000:#ededed;--np-l-000000:#8f8f8f;--np-l-eaf3e9:#232e21;--np-l-fff2cc:#453914;}:root:has(#dark:target) [fill="#000000"]{fill:var(--np-l-000000)}:root:has(#dark:target) [fill="#eaf3e9"]{fill:var(--np-l-eaf3e9)}:root:has(#dark:target) [fill="#fff2cc"]{fill:var(--np-l-fff2cc)}:root:has(#dark:target) [stroke="#000000"]{stroke:var(--np-l-000000)}:root:has(#dark:target) text[fill="#000000"]{fill:var(--np-c-000000)}</style><g id="dark"/><defs/><g>
+
+<text x="500" y="28" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">Merging partition 202610</text>
+<rect x="20" y="50" width="300" height="98" fill="#eaf3e9" stroke="#000000" pointer-events="all"/>
+<text x="30" y="70" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">202610_1_1_0</text>
+<text x="30" y="94" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">ts</text>
+<text x="180" y="94" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">site_id</text>
+<text x="250" y="94" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">duration</text>
+<path d="M 26 100 L 314 100" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<rect x="24" y="104" width="292" height="19" fill="#fff2cc" stroke="#000000" pointer-events="all"/>
+<text x="30" y="118" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">2026-10-14 09:05:00</text>
+<text x="180" y="118" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">7</text>
+<text x="250" y="118" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">12</text>
+<text x="30" y="138" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">2026-10-14 09:00:00</text>
+<text x="180" y="138" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">42</text>
+<text x="250" y="138" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">30</text>
+<rect x="20" y="168" width="300" height="78" fill="#eaf3e9" stroke="#000000" pointer-events="all"/>
+<text x="30" y="188" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">202610_3_3_0</text>
+<text x="30" y="212" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">ts</text>
+<text x="180" y="212" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">site_id</text>
+<text x="250" y="212" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">duration</text>
+<path d="M 26 218 L 314 218" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<text x="30" y="236" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">2026-10-20 18:30:00</text>
+<text x="180" y="236" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">7</text>
+<text x="250" y="236" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">20</text>
+<rect x="20" y="266" width="300" height="78" fill="#eaf3e9" stroke="#000000" pointer-events="all"/>
+<text x="30" y="286" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">202610_4_4_0</text>
+<text x="30" y="310" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">ts</text>
+<text x="180" y="310" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">site_id</text>
+<text x="250" y="310" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">duration</text>
+<path d="M 26 316 L 314 316" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<rect x="24" y="320" width="292" height="19" fill="#fff2cc" stroke="#000000" pointer-events="all"/>
+<text x="30" y="334" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">2026-10-14 09:05:00</text>
+<text x="180" y="334" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">7</text>
+<text x="250" y="334" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">95</text>
+<rect x="680" y="50" width="300" height="138" fill="#eaf3e9" stroke="#000000" pointer-events="all"/>
+<text x="690" y="70" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">202610_1_4_1</text>
+<text x="690" y="94" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">ts</text>
+<text x="840" y="94" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">site_id</text>
+<text x="910" y="94" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">duration</text>
+<path d="M 686 100 L 974 100" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<rect x="684" y="104" width="292" height="19" fill="#fff2cc" stroke="#000000" pointer-events="all"/>
+<text x="690" y="118" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">2026-10-14 09:05:00</text>
+<text x="840" y="118" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">7</text>
+<text x="910" y="118" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">12</text>
+<rect x="684" y="124" width="292" height="19" fill="#fff2cc" stroke="#000000" pointer-events="all"/>
+<text x="690" y="138" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">2026-10-14 09:05:00</text>
+<text x="840" y="138" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">7</text>
+<text x="910" y="138" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">95</text>
+<text x="690" y="158" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">2026-10-20 18:30:00</text>
+<text x="840" y="158" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">7</text>
+<text x="910" y="158" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">20</text>
+<text x="690" y="178" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">2026-10-14 09:00:00</text>
+<text x="840" y="178" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">42</text>
+<text x="910" y="178" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">30</text>
+<path d="M 320 99.0 L 500.0 99.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 320 207.0 L 500.0 207.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 320 305.0 L 500.0 305.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 500.0 99.0 L 500.0 305.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 500.0 119.0 L 674.75 119.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 680 119.0 L 673 122.5 L 674.75 119.0 L 673 115.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+
+</g></svg>

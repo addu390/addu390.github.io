@@ -1,0 +1,2 @@
+{%- comment -%} Listing meta line, Vercel style: date, then the category. Pass post=... {%- endcomment -%}
+<div class="np-meta"><time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%b %-d, %Y" }}</time><span class="np-meta-cat">{%- include np-category.html post=include.post -%}</span></div>

@@ -4,33 +4,6 @@
   box-sizing: border-box;
 }
 
-:root {
-  --py-black: #222;
-  --white: #f0f0f0;
-
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --surface-alt: #f2f2f2;
-  --text: #161616;
-  --text-muted: #666666;
-  --border: #e3e3e3;
-  --border-strong: #cccccc;
-  --code-bg: #f2f2f2;
-  --table-stripe: #f2f2f2;
-  --table-hover: #f3f4f6;
-  --img-bg: #ffffff;
-  --hr: #dddddd;
-
-  --th-bg: #222222;
-  --th-text: #f0f0f0;
-
-  --black: var(--text);
-  --og-white: var(--surface);
-  --light-grey: var(--border);
-  --very-light-grey: var(--bg);
-  --bg-color: var(--img-bg);
-}
-
 html,
 body {
   width: 100%;
@@ -38,8 +11,19 @@ body {
   margin: 0px;
   padding: 0px;
   overflow-x: hidden;
-  background-color: var(--bg);
-  color: var(--text);
+  background-color: var(--np-paper);
+  color: var(--np-ink);
+  // Text rendering as on Vercel: greyscale antialiasing (thinner strokes on macOS),
+  // kerning and ligatures, and Geist's stylistic set 11.
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "calt" 0, "rlig", "ss11";
+}
+
+// Pure CSS grid columns reset text-rendering to auto; keep the body setting.
+[class*="pure-u"] {
+  text-rendering: inherit;
 }
 
 h1,
@@ -53,12 +37,12 @@ li,
 summary,
 table,
 a {
-  font-family: "Open Sans", "PT Sans", Calibri, Tahoma, sans-serif;
+  font-family: var(--np-text);
 }
 
 a {
   text-decoration: none;
-  color: var(--black);
+  color: var(--np-ink);
 }
 
 a:hover,
@@ -69,12 +53,6 @@ a:focus {
 h2,
 h3 {
   font-weight: 700;
-}
-
-.ml-form-embedContent h4 {
-  font-weight: 700;
-  font-size: 1.17em !important;
-  margin-bottom: 0 !important;
 }
 
 nav {
@@ -92,13 +70,12 @@ mark {
 }
 
 blockquote {
-  border-left: 2px var(--border-strong) solid;
-  padding-left: 7px;
-  font-style: italic;
+  border-left: 2px solid var(--np-line-strong);
+  padding-left: var(--sp-3);
 }
 
 hr {
-  color: var(--hr);
+  color: var(--np-line);
 }
 
 table {
@@ -107,21 +84,11 @@ table {
 
 td,
 th {
-  border: 1px solid var(--border);
-  padding: 8px;
-}
-
-tr:nth-child(even) {
-  background-color: var(--table-stripe);
-}
-
-tr:hover {
-  color: var(--text);
+  border: 1px solid var(--np-line);
+  padding: var(--sp-2);
 }
 
 th {
   text-align: center;
-  background-color: var(--th-bg);
-  font-weight: 300;
-  color: var(--th-text);
+  font-weight: 400;
 }

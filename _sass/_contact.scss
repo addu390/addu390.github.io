@@ -14,11 +14,12 @@
   text-decoration: none !important;
   color: var(--np-ink) !important;
   transition: background .15s ease, border-color .15s ease, transform .15s ease;
+  border-radius: var(--np-radius-box);
 }
 
 .ct-card:hover {
-  background: var(--np-paper-2);
-  border-color: var(--np-ink);
+  background: var(--np-accent-tint);
+  border-color: var(--np-line-strong);
   transform: translateY(-2px);
 }
 
@@ -29,17 +30,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--np-ink);
+  border: 1px solid var(--np-line);
   font-family: var(--np-display);
-  font-weight: 700;
+  font-weight: var(--np-display-bold);
   font-size: 1.05em;
   color: var(--np-ink);
   transition: background .15s ease, color .15s ease, border-color .15s ease;
+  border-radius: var(--np-radius);
 }
 
 .ct-card:hover .ct-badge {
   background: var(--np-ink);
-  border-color: var(--np-ink);
+  border-color: var(--np-line-strong);
   color: var(--np-paper);
 }
 
@@ -52,21 +54,20 @@
 
 .ct-chan {
   font-family: var(--np-text);
-  font-size: 0.68em;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  font-size: var(--fs-ui);
+  letter-spacing: normal;
   color: var(--np-soft);
 }
 
 .ct-handle {
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 0.9em;
+  font-size: var(--fs-ui);
   color: var(--np-ink);
   word-break: break-all;
 }
 
 .ct-note {
-  border-top: 3px double var(--np-ink);
+  border-top: 1px solid var(--np-line);
   padding-top: 16px;
   font-family: var(--np-text);
   font-size: 0.92em;
@@ -75,6 +76,7 @@
 
 .ct-note strong {
   font-family: var(--np-display);
+  font-weight: var(--np-display-heavy);
 }
 
 @media screen and (max-width: 680px) {

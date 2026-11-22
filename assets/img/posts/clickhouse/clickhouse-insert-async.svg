@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" style="background: transparent; background-color: transparent; " xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1000px" height="384px" viewBox="0 0 1000 384"><style id="np-theme">:root:has(#dark:target){color-scheme:dark;fill:#ededed;color:#ededed;--np-c-000000:#ededed;--np-l-000000:#8f8f8f;--np-l-d5e8d4:#293929;--np-l-dae8fc:#16263d;--np-l-ffe6cc:#452d14;--np-l-ffffff:#1f1f1f;}:root:has(#dark:target) [fill="#000000"]{fill:var(--np-l-000000)}:root:has(#dark:target) [fill="#d5e8d4"]{fill:var(--np-l-d5e8d4)}:root:has(#dark:target) [fill="#dae8fc"]{fill:var(--np-l-dae8fc)}:root:has(#dark:target) [fill="#ffe6cc"]{fill:var(--np-l-ffe6cc)}:root:has(#dark:target) [fill="#ffffff"]{fill:var(--np-l-ffffff)}:root:has(#dark:target) [stroke="#000000"]{stroke:var(--np-l-000000)}:root:has(#dark:target) text[fill="#000000"]{fill:var(--np-c-000000)}</style><g id="dark"/><defs/><g>
+
+<text x="500" y="28" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">Async insert</text>
+<text x="115" y="128" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">1 INSERT</text>
+<rect x="40" y="145" width="150" height="44" fill="#dae8fc" stroke="#000000" pointer-events="all"/>
+<text x="115.0" y="162.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">client A</text>
+<text x="115.0" y="180.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">3 rows</text>
+<rect x="40" y="205" width="150" height="44" fill="#dae8fc" stroke="#000000" pointer-events="all"/>
+<text x="115.0" y="222.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">client B</text>
+<text x="115.0" y="240.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">2 rows</text>
+<rect x="40" y="265" width="150" height="44" fill="#dae8fc" stroke="#000000" pointer-events="all"/>
+<text x="115.0" y="282.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">client C</text>
+<text x="115.0" y="300.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">5 rows</text>
+<rect x="250" y="50" width="710" height="290" fill="#ffffff" stroke="#000000" pointer-events="all"/>
+<text x="264" y="72" fill="#000000" font-family="monospace" font-size="14px" text-anchor="start">server</text>
+<rect x="270" y="84" width="300" height="236" fill="none" stroke="#000000" stroke-dasharray="4 4" pointer-events="all"/>
+<text x="282" y="102" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">async insert buffer, in memory</text>
+<rect x="286" y="112" width="268" height="26" fill="#ffffff" stroke="#000000" pointer-events="all"/>
+<text x="420.0" y="129.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">INSERT INTO events VALUES</text>
+<rect x="286" y="154" width="268" height="26" fill="#ffffff" stroke="#000000" pointer-events="all"/>
+<text x="420.0" y="171.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">A: 3 rows, unparsed</text>
+<path d="M 190 167 L 280.75 167.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 286 167 L 279 170.5 L 280.75 167 L 279 163.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<rect x="286" y="214" width="268" height="26" fill="#ffffff" stroke="#000000" pointer-events="all"/>
+<text x="420.0" y="231.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">B: 2 rows, unparsed</text>
+<path d="M 190 227 L 280.75 227.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 286 227 L 279 230.5 L 280.75 227 L 279 223.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<rect x="286" y="274" width="268" height="26" fill="#ffffff" stroke="#000000" pointer-events="all"/>
+<text x="420.0" y="291.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">C: 5 rows, unparsed</text>
+<path d="M 190 287 L 280.75 287.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 286 287 L 279 290.5 L 280.75 287 L 279 283.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 570 213 L 604.75 213.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 610 213 L 603 216.5 L 604.75 213 L 603 209.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<rect x="610" y="165" width="190" height="96" fill="#ffe6cc" stroke="#000000" pointer-events="all"/>
+<text x="705.0" y="190.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">2 flush</text>
+<text x="705.0" y="208.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">at 10 MiB or</text>
+<text x="705.0" y="226.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">after 50-200 ms,</text>
+<text x="705.0" y="244.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">parse into 1 block</text>
+<path d="M 800 213 L 834.75 213.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 840 213 L 833 216.5 L 834.75 213 L 833 209.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<rect x="840" y="183" width="104" height="60" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="892.0" y="208.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">3 write</text>
+<text x="892.0" y="226.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">parts</text>
+<path d="M 892 243 L 892 362" fill="none" stroke="#000000" stroke-miterlimit="10" stroke-dasharray="4 4"/>
+<path d="M 892 362 L 115 362" fill="none" stroke="#000000" stroke-miterlimit="10" stroke-dasharray="4 4"/>
+<path d="M 115 362 L 115.0 314.25" fill="none" stroke="#000000" stroke-miterlimit="10" stroke-dasharray="4 4"/>
+<path d="M 115 309 L 111.5 316 L 115 314.25 L 118.5 316 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<text x="500" y="356" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">4 ack to A, B and C after the write</text>
+
+</g></svg>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" style="background: transparent; background-color: transparent; " xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1000px" height="330px" viewBox="0 0 1000 330"><style id="np-theme">:root:has(#dark:target){color-scheme:dark;fill:#ededed;color:#ededed;--np-c-000000:#ededed;--np-l-000000:#8f8f8f;--np-l-cee4cd:#2c3c2b;--np-l-d5e8d4:#293929;--np-l-eaf3e9:#232e21;--np-l-ecf3fd:#142235;}:root:has(#dark:target) [fill="#cee4cd"]{fill:var(--np-l-cee4cd)}:root:has(#dark:target) [fill="#d5e8d4"]{fill:var(--np-l-d5e8d4)}:root:has(#dark:target) [fill="#eaf3e9"]{fill:var(--np-l-eaf3e9)}:root:has(#dark:target) [fill="#ecf3fd"]{fill:var(--np-l-ecf3fd)}:root:has(#dark:target) [stroke="#000000"]{stroke:var(--np-l-000000)}:root:has(#dark:target) text[fill="#000000"]{fill:var(--np-c-000000)}</style><g id="dark"/><defs/><g>
+
+<text x="500" y="28" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">The snapshot stays fixed while a merge commits</text>
+<rect x="20" y="50" width="440" height="260" fill="#ecf3fd" stroke="#000000" pointer-events="all"/>
+<text x="34" y="72" fill="#000000" font-family="monospace" font-size="14px" text-anchor="start">query snapshot, taken at analysis</text>
+<rect x="36" y="90" width="408" height="30" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="240.0" y="109.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">202610_1_1_0</text>
+<rect x="36" y="130" width="408" height="30" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="240.0" y="149.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">202610_3_3_0</text>
+<rect x="36" y="170" width="408" height="30" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="240.0" y="189.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">202610_4_4_0</text>
+<rect x="36" y="210" width="408" height="30" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="240.0" y="229.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">202611_2_2_0</text>
+<rect x="540" y="50" width="440" height="260" fill="#eaf3e9" stroke="#000000" pointer-events="all"/>
+<text x="554" y="72" fill="#000000" font-family="monospace" font-size="14px" text-anchor="start">table, after the merge commits</text>
+<rect x="556" y="90" width="408" height="30" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="760.0" y="109.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">202610_1_4_1: Active</text>
+<rect x="556" y="130" width="408" height="30" fill="#cee4cd" stroke="#000000" pointer-events="all"/>
+<text x="760.0" y="149.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">202610_1_1_0: Outdated, held</text>
+<rect x="556" y="170" width="408" height="30" fill="#cee4cd" stroke="#000000" pointer-events="all"/>
+<text x="760.0" y="189.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">202610_3_3_0: Outdated, held</text>
+<rect x="556" y="210" width="408" height="30" fill="#cee4cd" stroke="#000000" pointer-events="all"/>
+<text x="760.0" y="229.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">202610_4_4_0: Outdated, held</text>
+<rect x="556" y="250" width="408" height="30" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="760.0" y="269.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">202611_2_2_0: Active</text>
+
+</g></svg>

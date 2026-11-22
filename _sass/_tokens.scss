@@ -1,0 +1,169 @@
+// Design tokens: the only place colours, fonts and sizes are defined.
+//
+// Theme: <html data-theme="light|dark"> is set before first paint by the inline
+// script in _includes/theme-init.html (saved choice, else the OS setting). Without
+// JavaScript, the OS setting applies through the prefers-color-scheme block below.
+// Dark values follow Vercel's neutral greys (no blue tint).
+
+@mixin dark-tokens {
+  color-scheme: dark;
+
+  // core
+  --np-ink: #ededed;
+  --np-soft: #a1a1a1;
+  --np-faint: #4a4a4a;
+  --np-muted: #8f8f8f;
+  --np-grid: #333333;
+  --np-paper: #0a0a0a;
+  --np-paper-2: #1a1a1a;
+  --np-line: #2e2e2e;
+  --np-line-strong: #454545;
+  --np-hair: #232323;
+  --np-accent: #ededed;
+  --np-accent-tint: #1a1a1a;
+  --np-lead-tint: #111111;
+  --np-scroll-thumb: #2e2e2e;
+  --np-overlay: rgba(0, 0, 0, 0.65);
+  --np-shadow: rgba(0, 0, 0, 0.6);
+  --np-cb-k: #ededed;
+  --np-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a1a1a1' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  --np-img-bg: transparent;
+  --np-code-text: #ededed;
+  --np-code-keyword: #ef6b5f;
+  --np-code-string: #9bc284;
+  --np-code-name: #7fb2d6;
+  --np-pc-empty: #111111;
+  --np-pc-empty-line: #262626;
+  --np-pc-cell-line: #0a0a0a;
+  --np-cell0: #1f1f1f;
+  --np-cell1: #454545;
+  --np-cell2: #7d7d7d;
+  --np-cell3: #a1a1a1;
+  --np-cell4: #ededed;
+}
+
+:root {
+  color-scheme: light;
+
+  // fonts
+  --np-display: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --np-text: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;  // Vercel: Geist for all text
+  --np-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --np-text-tracking: normal;      // Vercel: body text at normal spacing
+  --np-display-tracking: -0.04em;  // Vercel text-heading-24/32
+  --np-display-tracking-sm: -0.02em;  // Vercel text-heading-14/16/20 (small headings)
+  --np-title-tracking: -0.06em;    // Vercel text-heading-40/48 (post title)
+  --np-display-heavy: 450;  // titles: post title, h2, page names
+  --np-display-bold: 400;   // section headings and heading-font labels
+  --np-ui-strong: 500;      // buttons, selected entries, small labels (Vercel medium, never bold)
+
+  // core colours
+  --np-ink: #161616;
+  --np-soft: #555555;
+  --np-faint: #b9b9b9;      // arrows and other quiet marks
+  --np-muted: #8a8a8a;      // code comments, secondary canvas marks
+  --np-grid: #cfcfcf;       // canvas grid lines (map graticules)
+  --np-paper: #ffffff;
+  --np-paper-2: #f5f5f5;    // code, notes, citations
+  --np-line: #ebebeb;       // borders and rules (Vercel gray-alpha-400)
+  --np-line-strong: #c9c9c9;  // hovered borders (Vercel gray-500)
+  --np-hair: #ebebeb;       // inner separators
+  --np-accent: #161616;     // emphasis: hover, selected, active (neutral, like Vercel)
+  --np-accent-tint: #f2f2f2;  // hover and selected background (Vercel gray-100)
+  --np-lead-tint: #fafafa;    // resting tint of the front-page lead card (lighter than hover)
+  --np-scroll-thumb: #e1e1e1;
+  --np-overlay: rgba(0, 0, 0, 0.45);
+  --np-shadow: rgba(0, 0, 0, 0.2);
+  --np-underline: color-mix(in srgb, var(--np-ink) 40%, transparent);
+  --np-cb-k: #262626;       // the black bar of the colour bar
+  --np-code-text: #1f1f1f;  // syntax highlighting (assets/css/code.css)
+  --np-code-keyword: #9c2f27;
+  --np-code-string: #4f6b2f;
+  --np-code-name: #2f5a78;
+  --np-pc-empty: #ffffff;   // population cartogram: empty cell, its outline, filled cell outline
+  --np-pc-empty-line: #e2ddd4;
+  --np-pc-cell-line: #1a1a1a;
+  --np-cell0: #ebebeb;      // About page activity heatmap, empty to busiest
+  --np-cell1: #c9c9c9;
+  --np-cell2: #8f8f8f;
+  --np-cell3: #4d4d4d;
+  --np-cell4: #161616;
+  --np-img-bg: #ffffff;     // behind post images and image containers (sliders)
+  --np-photo-bg: #ffffff;   // behind photos and light-palette diagrams, in both themes
+
+
+  // shape (.claude/design-system.md): controls are pills, containers 8px,
+  // rows and inline code 6px
+  --np-radius: 6px;          // rows inside containers, inline code chips (Geist radius)
+  --np-radius-box: 8px;      // panels, notes, code blocks, tables, images
+  --np-radius-card: 2px;     // front-page post cards: square, as Vercel blog tiles (2px)
+  --np-radius-pill: 9999px;  // buttons, inputs, selects, search
+
+  // icons: one outline set (16px, 1.5px stroke), drawn as masks in currentColor
+  --np-icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  --np-icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7' cy='7' r='4.5'/%3E%3Cpath d='m10.5 10.5 3.5 3.5'/%3E%3C/svg%3E");
+  --np-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23555555' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");  // selects cannot hold a mask
+  --np-focus-ring: 0 0 0 2px var(--np-paper), 0 0 0 4px var(--np-ink);
+
+  // sizes
+  --np-side-box: 289px;  // sidebar box width, same on posts and the front page
+  // Type scale (.claude/design-system.md). Pick a size by role, never by look.
+  // Every size has one line height.
+  --fs-title: clamp(28px, 3.8vw, 44px);  // post and page title
+  --lh-title: 1.2;
+  --fs-h1: clamp(24px, 2.9vw, 32px);     // front-page lead and series title (= post h2)
+  --lh-h1: 1.25;
+  --fs-h3: 20px;                         // card and item titles
+  --lh-h3: 28px;
+  --fs-copy: 16px;                       // supporting prose: excerpts, decks, tables, citation
+  --lh-copy: 24px;
+  --fs-ui: 14px;                         // interface and metadata: rows, TOC, search, fields, dates
+  --lh-ui: 20px;
+  --fs-label: 13px;                      // uppercase labels only: kicker, table head, section label
+  --lh-label: 20px;
+  --fs-chart: 12px;                      // text inside charts and canvases: axes, legends, badges
+  --np-label-tracking: 0.06em;
+
+  // Spacing scale (4px grid): 4, 8, 12, 16, 24, 32, 48
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+
+  // Rows and controls share one height: 14/20 text + 6px padding = 32px.
+  --np-row-pad: 6px 12px;
+
+  // post body, matching Vercel's blog (text-copy-18, text-heading-32 / -28, text-copy-14)
+  --fs-post: 18px;
+  --lh-post: 28px;
+  --fs-post-h2: 32px;
+  --lh-post-h2: 40px;
+  --fs-post-h3: 28px;
+  --fs-post-h4: 20px;
+  --fs-post-code: 14px;
+}
+
+// Vercel steps the post text down on small screens (text-copy-16, text-heading-24).
+@media screen and (max-width: 47.99em) {
+  :root {
+    --fs-post: 16px;
+    --lh-post: 24px;
+    --fs-post-h2: 28px;
+    --lh-post-h2: 34px;
+    --fs-post-h3: 24px;
+    --fs-post-h4: 18px;
+  }
+}
+
+:root[data-theme="dark"] {
+  @include dark-tokens;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark-tokens;
+  }
+}

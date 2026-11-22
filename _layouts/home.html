@@ -1,100 +1,60 @@
 ---
 layout: default
 ---
-{% if site.paginate %}
-{% assign posts = paginator.posts %}
-{% assign pagenum = paginator.page %}
-{% else %}
-{% assign posts = site.posts %}
-{% assign pagenum = 1 %}
-{% endif %}
+{%- assign posts = site.posts -%}
+{%- assign lead = posts[0] -%}
 
-<div class="newspaper{% if pagenum > 1 %} np-inside{% endif %}">
+<div class="newspaper np-wide">
 
-{%- include np-colorbar.html -%}
-
-{%- if pagenum > 1 -%}
-    <header class="np-folio">
-        <a class="np-folio-name" href="/">PyBlog</a>
-        <span class="np-folio-section">The Archives &middot; Continued</span>
-        <span class="np-folio-meta">Page {{ pagenum }} &middot; {{ site.time | date: "%B %-d, %Y" }}</span>
-    </header>
-
-    <div class="np-feature-row">
-        {%- for post in posts limit:2 -%}
-        {%- assign words = post.content | number_of_words -%}
-        {%- assign mins = words | divided_by: 275 -%}
-        {%- if mins == 0 %}{% assign mins = 1 %}{% endif -%}
-        <article class="np-feature">
-            <div class="np-kicker">{{ post.tags | first | default: "Dispatch" }}</div>
-            <h2 class="np-feat-head"><a href="{{ post.url | relative_url }}">{{ post.title }}<span class="np-go" aria-hidden="true">&#160;&rsaquo;</span></a></h2>
-            <p class="np-byline">{{ post.date | date: "%b %-d, %Y" }} &middot; {{ mins }} min read</p>
-            <div class="np-feat-body">
-                <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 44 }}</p>
-                <p class="np-readon"><a href="{{ post.url | relative_url }}">Continue reading &rarr;</a></p>
-            </div>
-        </article>
-        {%- endfor -%}
-    </div>
-
-    <div class="np-section-title np-more-title">More from the Archives</div>
-    <div class="np-grid">
-        {%- for post in posts offset:2 -%}
-        {%- assign words = post.content | number_of_words -%}
-        {%- assign mins = words | divided_by: 275 -%}
-        {%- if mins == 0 %}{% assign mins = 1 %}{% endif -%}
-        <div class="np-brief">
-            <span class="np-b-kicker">{{ post.tags | first | default: "Dispatch" }}</span>
-            <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a><span class="np-go" aria-hidden="true">&rsaquo;</span></h3>
-            <div class="np-b-meta">{{ post.date | date: "%b %-d, %Y" }} &middot; {{ mins }} min</div>
-            <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 22 }}</p>
-        </div>
-        {%- endfor -%}
-    </div>
-
-{%- else -%}
-    {%- include masthead.html -%}
-
-    {%- assign lead = posts[0] -%}
-    {%- assign leadwords = lead.content | number_of_words -%}
-    {%- assign leadmins = leadwords | divided_by: 275 -%}
-    {%- if leadmins == 0 %}{% assign leadmins = 1 %}{% endif -%}
+{%- include np-topline.html -%}
 
     <div class="np-frontpage">
-        <article class="np-col np-lead">
-            <div class="np-kicker">{{ lead.tags | first | default: "Special Report" }}</div>
-            <h2 class="np-lead-head"><a href="{{ lead.url | relative_url }}">{{ lead.title }}<span class="np-go" aria-hidden="true">&#160;&rsaquo;</span></a></h2>
-            {%- if lead.deck -%}
-            <p class="np-deck">{{ lead.deck }}</p>
-            {%- endif -%}
-            <p class="np-byline">By {{ lead.author | default: site.author }} &middot; {{ leadmins }} min read</p>
-
-            {%- if lead.deck == nil and lead.description -%}
-            <p class="np-deck">{{ lead.description }}</p>
-            {%- endif -%}
-            <div class="np-body drop np-lead-preview">
-                {{ lead.content }}
+        {%- comment -%}
+          Zig-zag reading order, row by row. The lead is about two cards tall, so it takes
+          the first two rows of the left column: lead | 1, lead | 2, 3 | 4, 5 | 6 ...
+          Card N goes right when N <= lead_rows, else left when N + lead_rows is odd.
+          Each card carries its position (--np-order), so phones, where the columns
+          merge, show them in date order. assets/js/load-more.js applies the same rule.
+        {%- endcomment -%}
+        {%- assign lead_rows = 2 -%}
+        {%- assign briefs = posts | slice: 1, 8 -%}
+        <section class="np-col np-lead" data-load-more-column>
+            {%- comment -%} Lead card: the post's introduction, everything before its first heading. {%- endcomment -%}
+            {%- assign intro = lead.content | split: '<h2' | first | split: '<h3' | first | split: '<h4' | first -%}
+            <div class="np-brief np-brief--lead">
+                <h2 class="np-lead-head"><a href="{{ lead.url | relative_url }}">{{ lead.title }}</a></h2>
+                {%- include np-meta.html post=lead -%}
+                <div class="np-body np-lead-preview">{{ intro }}</div>
             </div>
-            <p class="np-readon"><a href="{{ lead.url | relative_url }}">Continue reading &rarr;</a></p>
-        </article>
+            {%- for post in briefs -%}
+            {%- assign m = forloop.index | plus: lead_rows | modulo: 2 -%}
+            {%- if forloop.index > lead_rows and m == 1 -%}{%- include np-brief.html post=post order=forloop.index -%}{%- endif -%}
+            {%- endfor -%}
+        </section>
 
-        <section class="np-col">
-            <div class="np-section-title">From the Archives</div>
-            {%- assign briefs = posts | slice: 1, 5 -%}
-            {%- include np-brief-list.html briefs=briefs -%}
+        <section class="np-col" data-load-more-column>
+            {%- for post in briefs -%}
+            {%- assign m = forloop.index | plus: lead_rows | modulo: 2 -%}
+            {%- if forloop.index <= lead_rows or m == 0 -%}{%- include np-brief.html post=post order=forloop.index -%}{%- endif -%}
+            {%- endfor -%}
         </section>
 
         <aside class="np-col np-aside">
             {%- include np-search.html -%}
-
             {%- include np-sections.html -%}
-
             {%- include np-almanac.html -%}
-
-            {%- assign briefs = posts | slice: 6, 4 -%}
-            {%- include np-brief-list.html briefs=briefs hide_excerpt=true -%}
-
         </aside>
+
+        {%- comment -%} Older posts, added to the two post columns by "Show more posts" (assets/js/load-more.js). {%- endcomment -%}
+        {%- assign older = posts | slice: 9, posts.size -%}
+        {%- if older.size > 0 -%}
+        <template id="np-older-posts">
+            {%- include np-brief-list.html briefs=older start=9 -%}
+        </template>
+        <div class="np-load-more">
+            <button class="black-button black-button--lg" type="button" data-load-more="#np-older-posts" data-load-more-batch="6" data-load-more-lead-rows="{{ lead_rows }}">Show more posts</button>
+        </div>
+        {%- endif -%}
     </div>
 
     {%- assign series_posts = site.posts | where: "series", "spatial-index" | sort: "date" -%}
@@ -106,11 +66,8 @@ layout: default
     {%- endif -%}
 
     <script src="{{ '/assets/js/lava-preview.js' | relative_url }}" defer></script>
-{%- endif -%}
+    <script src="{{ '/assets/js/load-more.js' | relative_url }}" defer></script>
 
     {{ content }}
 
-    {%- include posts-pagination.html -%}
-
-    {%- include np-foot-rule.html -%}
 </div>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" style="background: transparent; background-color: transparent; " xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1000px" height="330px" viewBox="0 0 1000 330"><style id="np-theme">:root:has(#dark:target){color-scheme:dark;fill:#ededed;color:#ededed;--np-c-000000:#ededed;--np-l-000000:#8f8f8f;--np-l-dae8fc:#16263d;--np-l-ffffff:#1f1f1f;}:root:has(#dark:target) [fill="#000000"]{fill:var(--np-l-000000)}:root:has(#dark:target) [fill="#dae8fc"]{fill:var(--np-l-dae8fc)}:root:has(#dark:target) [fill="#ffffff"]{fill:var(--np-l-ffffff)}:root:has(#dark:target) [stroke="#000000"]{stroke:var(--np-l-000000)}:root:has(#dark:target) text[fill="#000000"]{fill:var(--np-c-000000)}</style><g id="dark"/><defs/><g>
+
+<text x="500" y="28" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">Query on events_distributed from s1-r1</text>
+<rect x="330" y="50" width="340" height="60" fill="#dae8fc" stroke="#000000" pointer-events="all"/>
+<text x="500.0" y="75.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">s1-r1, initiator</text>
+<text x="500.0" y="93.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">sends the query to every shard</text>
+<rect x="40" y="170" width="400" height="60" fill="#ffffff" stroke="#000000" pointer-events="all"/>
+<text x="240.0" y="195.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">shard 1: local plan on s1-r1</text>
+<text x="240.0" y="213.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">no rows for site 7</text>
+<rect x="560" y="170" width="400" height="60" fill="#ffffff" stroke="#000000" pointer-events="all"/>
+<text x="760.0" y="195.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">shard 2: one of s2-r1, s2-r2</text>
+<text x="760.0" y="213.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">count 3, sum 12 + 95 + 20 = 127</text>
+<path d="M 420 110 L 420 140" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 420 140 L 240 140" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 240 140 L 240.0 164.75" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 240 170 L 236.5 163 L 240 164.75 L 243.5 163 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 580 110 L 580 140" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 580 140 L 760 140" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 760 140 L 760.0 164.75" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 760 170 L 756.5 163 L 760 164.75 L 763.5 163 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 240 230 L 240 270" fill="none" stroke="#000000" stroke-miterlimit="10" stroke-dasharray="4 4"/>
+<path d="M 240 270 L 324.75 270.0" fill="none" stroke="#000000" stroke-miterlimit="10" stroke-dasharray="4 4"/>
+<path d="M 330 270 L 323 273.5 L 324.75 270 L 323 266.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 760 230 L 760 270" fill="none" stroke="#000000" stroke-miterlimit="10" stroke-dasharray="4 4"/>
+<path d="M 760 270 L 675.25 270.0" fill="none" stroke="#000000" stroke-miterlimit="10" stroke-dasharray="4 4"/>
+<path d="M 670 270 L 677 273.5 L 675.25 270 L 677 266.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<rect x="330" y="250" width="340" height="60" fill="#dae8fc" stroke="#000000" pointer-events="all"/>
+<text x="500.0" y="275.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">merge partial states</text>
+<text x="500.0" y="293.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">views 3, avg 127 / 3 = 42.33</text>
+
+</g></svg>

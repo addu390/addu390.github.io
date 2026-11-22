@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" style="background: transparent; background-color: transparent; " xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1000px" height="330px" viewBox="0 0 1000 330"><style id="np-theme">:root:has(#dark:target){color-scheme:dark;fill:#ededed;color:#ededed;--np-c-000000:#ededed;--np-l-000000:#8f8f8f;--np-l-b85450:#c87a77;--np-l-d5e8d4:#293929;--np-l-eaf3e9:#232e21;}:root:has(#dark:target) [fill="#b85450"]{fill:var(--np-l-b85450)}:root:has(#dark:target) [fill="#d5e8d4"]{fill:var(--np-l-d5e8d4)}:root:has(#dark:target) [fill="#eaf3e9"]{fill:var(--np-l-eaf3e9)}:root:has(#dark:target) [stroke="#000000"]{stroke:var(--np-l-000000)}:root:has(#dark:target) [stroke="#b85450"]{stroke:var(--np-l-b85450)}:root:has(#dark:target) text[fill="#000000"]{fill:var(--np-c-000000)}</style><g id="dark"/><defs/><g>
+
+<text x="500" y="28" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">Storage policy hot_cold</text>
+<rect x="20" y="50" width="460" height="250" fill="#eaf3e9" stroke="#000000" pointer-events="all"/>
+<text x="34" y="72" fill="#000000" font-family="monospace" font-size="14px" text-anchor="start">volume 0: default</text>
+<rect x="36" y="90" width="200" height="60" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="136.0" y="115.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">disk default</text>
+<text x="136.0" y="133.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">/var/lib/clickhouse/</text>
+<rect x="264" y="90" width="200" height="60" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="364.0" y="115.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">disk nvme2</text>
+<text x="364.0" y="133.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">local</text>
+<text x="36" y="180" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">inserts and merges reserve here,</text>
+<text x="36" y="198" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">disks in round robin</text>
+<text x="36" y="236" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">a disk under 10% free moves</text>
+<text x="36" y="254" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">its largest parts to cold</text>
+<rect x="520" y="50" width="460" height="250" fill="#eaf3e9" stroke="#000000" pointer-events="all"/>
+<text x="534" y="72" fill="#000000" font-family="monospace" font-size="14px" text-anchor="start">volume 1: cold</text>
+<rect x="536" y="90" width="428" height="60" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="750.0" y="115.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">disk s3</text>
+<text x="750.0" y="133.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">object storage</text>
+<text x="536" y="180" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">parts too large for default,</text>
+<text x="536" y="198" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">parts moved by TTL or free space</text>
+<path d="M 480 120 L 530.75 120.0" fill="none" stroke="#b85450" stroke-miterlimit="10"/>
+<path d="M 536 120 L 529 123.5 L 530.75 120 L 529 116.5 Z" fill="#b85450" stroke="#b85450" stroke-miterlimit="10"/>
+
+</g></svg>

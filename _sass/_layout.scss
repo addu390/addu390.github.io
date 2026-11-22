@@ -1,23 +1,16 @@
-.pure-img-responsive {
-  max-width: 100%;
-  height: auto;
-}
+// Post page frame (Pure CSS grid in _layouts/post.html): article column and sidebar.
 
 #layout {
   padding: 0;
 }
 
-.site-copyright {
-  position: fixed;
-  right: 2em;
-  bottom: 1.2em;
-  font-size: 14px;
-  color: var(--text-muted);
-  z-index: 2;
+.content {
+  padding-top: 0;
+  background-color: var(--np-paper);
 }
 
-.pure-button {
-  border-radius: 5px;
+.posts {
+  margin-top: 3.3em;
 }
 
 .post-entry-toc .posts {
@@ -25,69 +18,24 @@
   max-width: 76%;
 }
 
-.posts {
-  margin-top: 3.3em;
-}
-
 .posts-right-bar {
-  margin: 4.8em 0em 0 0.7em;
+  margin: 4.8em 0 0 0.7em;
   max-width: 100%;
   line-height: 1.5;
 }
 
-.post {
-  transition: transform 0.2s;
-}
-
-.post:hover {
-  transform: scale(1.02);
-}
-
-.post,
 .post-entry {
-  border: var(--border) solid 1px;
+  margin: 4.8em 0 1em;
+  padding-bottom: 0.2em;
+  border: 1px solid var(--np-line);
   border-radius: 5px;
-  background-color: var(--surface);
+  background-color: var(--np-paper);
+  line-height: 1.5;
 }
 
-.post,
-.post-entry,
-.feed-header,
-.post-entry .post-body {
-  padding-left: 1em;
-  padding-right: 1em;
-}
-
+// Body text lines up with the title and byline (no side inset).
 .post-entry .post-body {
   padding-bottom: 1em;
-}
-
-.post,
-.post-entry {
-  margin-bottom: 1em;
-  padding-bottom: 0.2em;
-}
-
-.content {
-  background-color: var(--very-light-grey);
-}
-
-.post-entry {
-  margin: 4.8em 0 0 0;
-}
-
-.post-featured-image {
-  margin: 0.5em 0 0.3em 0;
-  text-align: center;
-}
-
-.post-featured-image img {
-  max-width: 50%;
-  height: auto;
-}
-
-.post-featured-image + header .post-title {
-  margin-top: 0;
 }
 
 .post-entry h1,
@@ -97,107 +45,41 @@
   margin-bottom: 0.2em;
 }
 
-.page h2 {
-  text-align: center;
-  font-size: 1.6em;
-}
-
-.post-header p {
-  font-family: "Open Sans", sans-serif;
-  font-size: 16px;
-  margin-top: -12px;
-}
-
 .post-body p,
 .post-body li {
   font-size: 17px;
-  text-align: justify;
+  text-align: left;
   line-height: 1.5;
-}
-
-.post-body blockquote p {
-  font-size: 22px;
 }
 
 .post-title {
   font-size: 1.2em;
-  color: var(--black);
-  margin-bottom: 0.2em;
-  margin-top: 0.5em;
-}
-
-.post-vertical-line {
-  width: 1px;
-  background-color: var(--light-grey);
-  margin-top: 5px;
-}
-
-.post-avatar {
-  border-radius: 50px;
-  float: right;
-  margin-left: 1em;
-}
-
-.post-entry {
-  line-height: 1.5;
-}
-
-.post-title {
   line-height: 1.15 !important;
+  color: var(--np-ink);
+  margin-top: 0.5em;
+  margin-bottom: 0.2em;
 }
 
-.journals {
-  margin: 0 auto;
-  max-width: 80%;
-}
-
-.post-description p {
-  margin-top: 0.4em;
-}
-
-.post-description {
-  color: var(--black);
-  line-height: 1.6em;
-  font-size: 15px;
-}
-
-.archive-links {
-  font-size: 22px;
-  padding: 5px 0;
-  list-style-type: decimal;
-}
-
-.archive-links a,
 .post-body a,
 .posts-right-bar a {
-  color: var(--black);
+  color: var(--np-ink);
   text-decoration: underline;
   font-weight: 500;
-}
-
-.archives a {
-  color: var(--black);
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.archives a:hover,
-.archives a:focus {
-  text-decoration: underline;
 }
 
 .all-posts h3 {
   font-weight: normal;
 }
 
-.tags a {
-  color: var(--black);
-  text-decoration: none;
-  font-weight: 500;
+a {
+  text-underline-offset: 0.2em;
 }
 
-.tags a:hover,
-.tags a:focus {
+.underline {
   text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
+.img-border {
+  border: 1px solid var(--np-line);
+}

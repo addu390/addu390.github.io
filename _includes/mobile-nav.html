@@ -4,15 +4,16 @@
     </button>
 
     <div class="mobile-actions">
+        {%- include theme-toggle.html -%}
         <button class="mobile-search-toggle" type="button" aria-label="Toggle search" aria-controls="mobileSearchPanel" aria-expanded="false">
-            <svg class="mobile-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.031 16.617l4.283 4.282-1.415 1.415-4.282-4.283A8.96 8.96 0 0111 20c-4.968 0-9-4.032-9-9s4.032-9 9-9 9 4.032 9 9a8.96 8.96 0 01-1.969 5.617zm-2.006-.742A6.977 6.977 0 0018 11c0-3.868-3.133-7-7-7-3.868 0-7 3.132-7 7 0 3.867 3.132 7 7 7a6.977 6.977 0 004.875-1.975l.15-.15z"></path></svg>
+            <span class="np-icon np-icon--search mobile-icon" aria-hidden="true"></span>
         </button>
     </div>
 </header>
 
 <div id="mobileSearchPanel" class="mobile-search-panel" hidden>
     <label class="mobile-search-field">
-        <svg class="mobile-search-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.031 16.617l4.283 4.282-1.415 1.415-4.282-4.283A8.96 8.96 0 0111 20c-4.968 0-9-4.032-9-9s4.032-9 9-9 9 4.032 9 9a8.96 8.96 0 01-1.969 5.617zm-2.006-.742A6.977 6.977 0 0018 11c0-3.868-3.133-7-7-7-3.868 0-7 3.132-7 7 0 3.867 3.132 7 7 7a6.977 6.977 0 004.875-1.975l.15-.15z"></path></svg>
+        <span class="np-icon np-icon--search mobile-search-icon" aria-hidden="true"></span>
         <input id="search-input-mobile" type="text" autocomplete="off" placeholder="Search the archives" aria-label="Search posts">
     </label>
     <ul id="results-container-mobile" class="mobile-search-results" style="display: none;"></ul>
@@ -26,7 +27,6 @@
         <div class="np-colorbar mobile-nav-colorbar" aria-hidden="true">
             <span class="np-cb-c"></span><span class="np-cb-m"></span><span class="np-cb-y"></span><span class="np-cb-k"></span><span class="np-cb-r"></span><span class="np-cb-g"></span><span class="np-cb-b"></span>
         </div>
-        <p class="mobile-nav-est">Est. 2016 &middot; Printed on the web</p>
     </div>
 
     <ul class="mobile-nav-list">

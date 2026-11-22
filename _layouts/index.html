@@ -2,7 +2,7 @@
 layout: default
 ---
 <div class="newspaper np-article np-page np-list np-index-page">
-    {%- include np-running-head.html -%}
+    {%- include np-topline.html -%}
 
     <header class="np-list-head">
         <div class="np-kicker np-article-kicker">{{ page.kicker | default: "Index" }}</div>
@@ -16,5 +16,4 @@ layout: default
         {{ content }}
     </div>
 
-    {%- include np-foot-rule.html -%}
 </div>

@@ -2,36 +2,27 @@
 layout: default
 ---
 {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-{%- assign words = page.content | number_of_words -%}
-{%- assign mins = words | divided_by: 275 -%}
-{%- if mins == 0 %}{% assign mins = 1 %}{% endif -%}
 
 <div class="newspaper np-article">
-    {%- include np-running-head.html -%}
+    {%- include np-topline.html -%}
 
     <div class="post-entry-toc pure-g">
         <div class="posts pure-u-md-5-6">
             <article class="post-entry" itemscope itemtype="http://schema.org/BlogPosting">
 
-                <div class="np-kicker np-article-kicker">{{ page.tags | first | default: "Dispatch" }}</div>
-                <h2 class="post-title np-article-head" itemprop="name headline">{{ page.title | escape }}
-                    {%- if page.state -%}
-                    <span class="state-tag">{{ page.state }}</span>
-                    {%- endif %}
-                </h2>
+                <h2 class="post-title np-article-head" itemprop="name headline">{{ page.title | escape }}</h2>
                 {%- if page.deck -%}
                 <p class="np-article-deck">{{ page.deck }}</p>
                 {%- endif -%}
                 <div class="np-article-byline">
                     <span class="np-byline-author">By {{ page.author | default: site.author }}</span>
                     <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: date_format }}</time>
-                    <span>{{ mins }} min read</span>
+                    <span class="np-meta-cat">{%- include np-category.html post=page -%}</span>
                 </div>
 
                 <div class="post-body np-article-body" itemprop="articleBody">
                     {{ content }}
                 </div>
-                <div class="np-endmark" aria-hidden="true">&#9632;</div>
                 <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
             </article>
 
@@ -41,35 +32,46 @@ layout: default
                 </p>
             </div>
 
-            <div class="np-section-title np-discussion-title">Letters to the Editor</div>
             <div id="comments-script" class="np-comments">
-                <script src="https://giscus.app/client.js" data-repo="addu390/addu390.github.io"
-                    data-repo-id="MDEwOlJlcG9zaXRvcnkyOTk0MDg4NDY=" data-category="Q&A"
-                    data-category-id="DIC_kwDOEdidzs4ChB1Z" data-mapping="pathname" data-strict="0" data-reactions-enabled="1"
-                    data-emit-metadata="0" data-input-position="top" data-theme="light" data-lang="en" data-loading="lazy"
-                    crossorigin="anonymous" async>
-                    </script>
+                {%- capture comment_light -%}{% include giscus/light.css %}{%- endcapture -%}
+                {%- capture comment_dark -%}{% include giscus/dark.css %}{%- endcapture -%}
+                <script>
+                    window.npTheme.commentCss = { light: {{ comment_light | strip | jsonify }}, dark: {{ comment_dark | strip | jsonify }} };
+                    (function () {
+                        var s = document.createElement('script');
+                        var attrs = {
+                            src: 'https://giscus.app/client.js', 'data-repo': 'addu390/addu390.github.io',
+                            'data-repo-id': 'MDEwOlJlcG9zaXRvcnkyOTk0MDg4NDY=', 'data-category': 'Q&A',
+                            'data-category-id': 'DIC_kwDOEdidzs4ChB1Z', 'data-mapping': 'pathname', 'data-strict': '0',
+                            'data-reactions-enabled': '1', 'data-emit-metadata': '0', 'data-input-position': 'top',
+                            'data-theme': window.npTheme.comments(document.documentElement.getAttribute('data-theme')),
+                            'data-lang': 'en', 'data-loading': 'lazy', crossorigin: 'anonymous'
+                        };
+                        Object.keys(attrs).forEach(function (k) { s.setAttribute(k, attrs[k]); });
+                        s.async = true;
+                        document.currentScript.parentNode.appendChild(s);
+                    })();
+                </script>
             </div>
 
         </div>
-        <div class="posts-right-bar pure-u-md-1-6">
-            <section class="sidebar-scrollable-div sidebar-toc-div np-toc-box">
-                <h3 class="np-toc-head">In&nbsp;This&nbsp;Article <span class="sub-header">table of contents</span></h3>
+        <div class="posts-right-bar pure-u-md-1-6{% if page.side_panel_first %} np-side-panel-first{% endif %}">
+            <section class="sidebar-scrollable-div sidebar-toc-div np-toc-box" aria-label="Table of contents">
                 <div id="toc"></div>
             </section>
         </div>
     </div>
 
-    {%- include np-foot-rule.html -%}
 
     <button id="np-to-top" class="np-to-top" type="button" aria-label="Scroll to top" title="Scroll to top">
-        <span class="np-to-top-arrow" aria-hidden="true">&#8593;</span>
+        <span class="np-icon np-icon--chevron-up np-to-top-arrow" aria-hidden="true"></span>
         <span class="np-to-top-label">Scroll to Top</span>
     </button>
 </div>
 
 <script src="{{ '../assets/js/toc.js' | relative_url }}"></script>
 <script src="{{ './assets/js/slider.js' | relative_url }}"></script>
+<script src="{{ './assets/js/widgets.js' | relative_url }}"></script>
 <script>
     (function () {
         var btn = document.getElementById("np-to-top");

@@ -18,6 +18,7 @@
   cursor: pointer;
   text-align: center;
   transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  border-radius: var(--np-radius-box);
 }
 
 .pf-card:hover {
@@ -38,7 +39,7 @@
 
 .pf-card-label {
   font-family: var(--np-text);
-  font-size: 0.62em;
+  font-size: var(--fs-chart);
   letter-spacing: .02em;
   color: var(--np-soft);
   margin-top: 3px;
@@ -49,7 +50,7 @@
 
 .pf-card.is-active .pf-card-label {
   color: var(--np-accent);
-  font-weight: 600;
+  font-weight: var(--np-ui-strong);
 }
 
 .pf-controls {
@@ -66,9 +67,8 @@
 }
 
 .np-btn.pf-shuffle:hover {
-  background: var(--np-accent);
-  border-color: var(--np-accent);
-  color: var(--np-paper);
+  background: var(--np-accent-tint);
+  color: var(--np-ink);
 }
 
 .pf-toggles {
@@ -78,7 +78,7 @@
   padding: 10px 0 0;
   border-top: 1px solid var(--np-hair);
   font-family: var(--np-text);
-  font-size: 0.85em;
+  font-size: var(--fs-ui);
   color: var(--np-ink);
 }
 

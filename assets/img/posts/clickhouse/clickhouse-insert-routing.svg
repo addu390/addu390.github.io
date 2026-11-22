@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" style="background: transparent; background-color: transparent; " xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1000px" height="452px" viewBox="0 0 1000 452"><style id="np-theme">:root:has(#dark:target){color-scheme:dark;fill:#ededed;color:#ededed;--np-c-000000:#ededed;--np-l-000000:#8f8f8f;--np-l-d5e8d4:#293929;--np-l-dae8fc:#16263d;--np-l-ffe6cc:#452d14;--np-l-ffffff:#1f1f1f;}:root:has(#dark:target) [fill="#000000"]{fill:var(--np-l-000000)}:root:has(#dark:target) [fill="#d5e8d4"]{fill:var(--np-l-d5e8d4)}:root:has(#dark:target) [fill="#dae8fc"]{fill:var(--np-l-dae8fc)}:root:has(#dark:target) [fill="#ffe6cc"]{fill:var(--np-l-ffe6cc)}:root:has(#dark:target) [fill="#ffffff"]{fill:var(--np-l-ffffff)}:root:has(#dark:target) [stroke="#000000"]{stroke:var(--np-l-000000)}:root:has(#dark:target) text[fill="#000000"]{fill:var(--np-c-000000)}</style><g id="dark"/><defs/><g>
+
+<text x="500" y="28" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">Insert into events_distributed on s1-r1</text>
+<rect x="40" y="80" width="160" height="60" fill="#dae8fc" stroke="#000000" pointer-events="all"/>
+<text x="120.0" y="105.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">client</text>
+<text x="120.0" y="123.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">1 INSERT, 3 rows</text>
+<rect x="240" y="50" width="720" height="270" fill="#ffffff" stroke="#000000" pointer-events="all"/>
+<text x="254" y="72" fill="#000000" font-family="monospace" font-size="14px" text-anchor="start">server s1-r1</text>
+<path d="M 200 110 L 254.75 110.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 260 110 L 253 113.5 L 254.75 110 L 253 106.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<rect x="260" y="84" width="260" height="52" fill="#ffffff" stroke="#000000" pointer-events="all"/>
+<text x="390.0" y="105.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">events_distributed</text>
+<text x="390.0" y="123.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">slot = site_id % 2</text>
+<path d="M 390 136 L 390.0 208.75" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 390 214 L 386.5 207 L 390 208.75 L 393.5 207 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<text x="400" y="180" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">2 shard 1, local</text>
+<rect x="260" y="214" width="260" height="52" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="390.0" y="235.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">events</text>
+<text x="390.0" y="253.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">2 rows, site 42</text>
+<path d="M 520 110 L 594.75 110.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 600 110 L 593 113.5 L 594.75 110 L 593 106.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<text x="560" y="100" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">3 shard 2</text>
+<rect x="600" y="84" width="340" height="52" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="770.0" y="105.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">shard2_all_replicas/1.bin</text>
+<text x="770.0" y="123.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">1 row, site 7</text>
+<path d="M 770 136 L 770.0 208.75" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 770 214 L 766.5 207 L 770 208.75 L 773.5 207 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<rect x="600" y="214" width="340" height="52" fill="#ffe6cc" stroke="#000000" pointer-events="all"/>
+<text x="770.0" y="235.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">4 background sender</text>
+<text x="770.0" y="253.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">retries with backoff</text>
+<path d="M 770 266 L 770.0 354.75" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 770 360 L 766.5 353 L 770 354.75 L 773.5 353 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<text x="780" y="344" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">5 send, delete file</text>
+<rect x="600" y="360" width="340" height="52" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="770.0" y="381.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">s2-r1: events</text>
+<text x="770.0" y="399.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">1 row, site 7</text>
+<path d="M 260 240 L 120 240" fill="none" stroke="#000000" stroke-miterlimit="10" stroke-dasharray="4 4"/>
+<path d="M 120 240 L 120.0 145.25" fill="none" stroke="#000000" stroke-miterlimit="10" stroke-dasharray="4 4"/>
+<path d="M 120 140 L 116.5 147 L 120 145.25 L 123.5 147 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<text x="128" y="180" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">ack after</text>
+<text x="128" y="198" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">2 and 3</text>
+<text x="500" y="440" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">Slot 0 belongs to shard 1 and slot 1 to shard 2. The rows reach events_distributed after the async flush on s1-r1.</text>
+
+</g></svg>

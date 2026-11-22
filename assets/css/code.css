@@ -8,11 +8,11 @@
 
 .highlight,
 .highlight .w {
-    color: #1f1f1f;
+    color: var(--np-code-text);
 }
 
 .highlight .err {
-    color: #9c2f27;
+    color: var(--np-code-keyword);
     background-color: transparent;
 }
 
@@ -22,31 +22,31 @@
 .highlight .c1,
 .highlight .cs,
 .highlight .cp {
-    color: #8a8a8a;
+    color: var(--np-muted);
     font-style: italic;
 }
 
 .highlight .nt {
-    color: #9c2f27;
+    color: var(--np-code-keyword);
 }
 
 .highlight .o,
 .highlight .ow,
 .highlight .p,
 .highlight .pi {
-    color: #555555;
+    color: var(--np-soft);
 }
 
 .highlight .gi {
-    color: #4f6b2f;
+    color: var(--np-code-string);
 }
 
 .highlight .gd {
-    color: #9c2f27;
+    color: var(--np-code-keyword);
 }
 
 .highlight .gh {
-    color: #2f5a78;
+    color: var(--np-code-name);
     background-color: transparent;
     font-weight: bold;
 }
@@ -59,7 +59,7 @@
 .highlight .kc,
 .highlight .kt,
 .highlight .kd {
-    color: #9c2f27;
+    color: var(--np-code-keyword);
     font-weight: 600;
 }
 
@@ -73,23 +73,23 @@
 .highlight .s1,
 .highlight .sr,
 .highlight .ss {
-    color: #4f6b2f;
+    color: var(--np-code-string);
 }
 
 .highlight .si,
 .highlight .se {
-    color: #9c2f27;
+    color: var(--np-code-keyword);
 }
 
 .highlight .nn,
 .highlight .nc,
 .highlight .no {
-    color: #2f5a78;
+    color: var(--np-code-name);
     font-weight: 600;
 }
 
 .highlight .na {
-    color: #2f5a78;
+    color: var(--np-code-name);
 }
 
 .highlight .m,
@@ -100,5 +100,5 @@
 .highlight .mo,
 .highlight .mb,
 .highlight .mx {
-    color: #2f5a78;
+    color: var(--np-code-name);
 }

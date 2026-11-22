@@ -1,6 +1,15 @@
 (function () {
     "use strict";
-    var INK = "#161616", SOFT = "#8a8a8a", HAIR = "#dcdcdc", ACCENT = "#9c2f27", ACCENT_TINT = "rgba(156,47,39,0.10)";
+    // Colours come from the site tokens (_sass/_tokens.scss) so the canvas follows the theme.
+    var INK, SOFT, HAIR, ACCENT, ACCENT_TINT;
+    function readColors() {
+        INK = npTheme.token("--np-ink");
+        SOFT = npTheme.token("--np-muted");
+        HAIR = npTheme.token("--np-hair");
+        ACCENT = npTheme.token("--np-accent");
+        ACCENT_TINT = npTheme.alpha(ACCENT, 0.10);
+    }
+    readColors();
     var BASE32 = "0123456789bcdefghjkmnpqrstuvwxyz";
     var W = 640, H = 520, M = 8;
 
@@ -71,7 +80,7 @@
         if (state.kdLines) {
             ctx.lineWidth = 1;
             ctx.globalAlpha = state.kdDepth ? clampi(1 - depth * 0.09, 0.28, 1) : 0.5;
-            ctx.strokeStyle = node.axis === 0 ? ACCENT : INK;
+            ctx.strokeStyle = node.axis === 0 ? SOFT : INK;
             if (node.axis === 0) seg(p.x, y0, p.x, y1); else seg(x0, p.y, x1, p.y);
             ctx.globalAlpha = 1;
         }
@@ -257,8 +266,8 @@
     function mapY(lat) { return M + (90 - lat) / 180 * (H - 2 * M); }
     function drawWorld() {
         if (worldLand) {
-            ctx.fillStyle = "rgba(22,22,22,0.08)";
-            ctx.strokeStyle = "rgba(22,22,22,0.22)"; ctx.lineWidth = 0.6;
+            ctx.fillStyle = npTheme.alpha(INK, 0.08);
+            ctx.strokeStyle = npTheme.alpha(INK, 0.22); ctx.lineWidth = 0.6;
             for (var i = 0; i < worldLand.length; i++) {
                 var ring = worldLand[i];
                 ctx.beginPath();
@@ -269,7 +278,7 @@
                 ctx.closePath(); ctx.fill(); ctx.stroke();
             }
         }
-        ctx.strokeStyle = "rgba(22,22,22,0.06)"; ctx.lineWidth = 1;
+        ctx.strokeStyle = npTheme.alpha(INK, 0.06); ctx.lineWidth = 1;
         for (var lon = -150; lon < 180; lon += 30) seg(mapX(lon), M, mapX(lon), H - M);
         for (var lat = -60; lat < 90; lat += 30) seg(M, mapY(lat), W - M, mapY(lat));
     }
@@ -294,7 +303,7 @@
                 var cols = parity === 0 ? 8 : 4, rows = parity === 0 ? 4 : 8;
                 var cw = pW / cols, ch = pH / rows, gc, gr;
                 if (lv > 0) {
-                    ctx.strokeStyle = "rgba(156,47,39,0.55)"; ctx.lineWidth = 1;
+                    ctx.strokeStyle = npTheme.alpha(ACCENT, 0.55); ctx.lineWidth = 1;
                     ctx.strokeRect(px, py, pW, pH);
                     if (cw >= 4 && ch >= 4) {
                         for (gc = 1; gc < cols; gc++) seg(px + gc * cw, py, px + gc * cw, py + pH);
@@ -306,7 +315,7 @@
                 var cellPx = px + col * cw, cellPy = py + (rows - 1 - row) * ch;
                 var ch32 = geohashChar(col, row, parity); code += ch32;
                 var last = lv === state.ghPrec - 1;
-                ctx.fillStyle = last ? "rgba(156,47,39,0.16)" : "rgba(156,47,39,0.05)";
+                ctx.fillStyle = last ? npTheme.alpha(ACCENT, 0.16) : npTheme.alpha(ACCENT, 0.05);
                 ctx.fillRect(cellPx, cellPy, cw, ch);
                 if (cw >= 14 && ch >= 12) {
                     ctx.fillStyle = ACCENT; ctx.font = "bold 11px monospace";
@@ -335,6 +344,8 @@
         else if (state.structure === "rkd") renderRKD();
         else renderGeohash();
     }
+
+    document.addEventListener("themechange", function () { readColors(); render(); });
 
     function setStructure(s) {
         state.structure = s;

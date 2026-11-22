@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" style="background: transparent; background-color: transparent; " xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1000px" height="420px" viewBox="0 0 1000 420"><style id="np-theme">:root:has(#dark:target){color-scheme:dark;fill:#ededed;color:#ededed;--np-c-000000:#ededed;--np-c-b85450:#c87a77;--np-l-000000:#8f8f8f;--np-l-b85450:#c87a77;--np-l-e1d5e7:#332938;--np-l-ffffff:#1f1f1f;}:root:has(#dark:target) [fill="#000000"]{fill:var(--np-l-000000)}:root:has(#dark:target) [fill="#b85450"]{fill:var(--np-l-b85450)}:root:has(#dark:target) [fill="#e1d5e7"]{fill:var(--np-l-e1d5e7)}:root:has(#dark:target) [fill="#ffffff"]{fill:var(--np-l-ffffff)}:root:has(#dark:target) [stroke="#000000"]{stroke:var(--np-l-000000)}:root:has(#dark:target) [stroke="#b85450"]{stroke:var(--np-l-b85450)}:root:has(#dark:target) text[fill="#000000"]{fill:var(--np-c-000000)}:root:has(#dark:target) text[fill="#b85450"]{fill:var(--np-c-b85450)}</style><g id="dark"/><defs/><g>
+
+<text x="500" y="28" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">s1-r2 replicates the 202610 part</text>
+<rect x="60" y="48" width="160" height="36" fill="#ffffff" stroke="#000000" pointer-events="all"/>
+<text x="140.0" y="70.55" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">s1-r1</text>
+<rect x="420" y="48" width="160" height="36" fill="#e1d5e7" stroke="#000000" pointer-events="all"/>
+<text x="500.0" y="70.55" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">Keeper</text>
+<rect x="780" y="48" width="160" height="36" fill="#ffffff" stroke="#000000" pointer-events="all"/>
+<text x="860.0" y="70.55" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">s1-r2</text>
+<path d="M 140 84 L 140 400" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 500 84 L 500 400" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 860 84 L 860 400" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 140 124 L 494.75 124.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 500 124 L 493 127.5 L 494.75 124 L 493 120.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<text x="320.0" y="116" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">1 log/log-0000000000</text>
+<path d="M 500 166 L 854.75 166.0" fill="none" stroke="#000000" stroke-miterlimit="10" stroke-dasharray="4 4"/>
+<path d="M 860 166 L 853 169.5 L 854.75 166 L 853 162.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<text x="680.0" y="158" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">2 watch on /log fires</text>
+<path d="M 860 208 L 505.25 208.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 500 208 L 507 211.5 L 505.25 208 L 507 204.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<text x="680.0" y="200" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">3 copy to queue, move log_pointer</text>
+<path d="M 860 250 L 145.25 250.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 140 250 L 147 253.5 L 145.25 250 L 147 246.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<text x="680" y="242" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">4 fetch, HTTP port 9009</text>
+<path d="M 140 292 L 854.75 292.0" fill="none" stroke="#b85450" stroke-miterlimit="10" stroke-dasharray="4 4"/>
+<path d="M 860 292 L 853 295.5 L 854.75 292 L 853 288.5 Z" fill="#b85450" stroke="#b85450" stroke-miterlimit="10"/>
+<text x="680" y="284" fill="#b85450" font-family="monospace" font-size="12px" text-anchor="middle">5 part files and hashes</text>
+<text x="870" y="322" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">6 check hashes</text>
+<path d="M 860 370 L 505.25 370.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 500 370 L 507 373.5 L 505.25 370 L 507 366.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<text x="680.0" y="362" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">7 replicas/s1-r2/parts/...</text>
+
+</g></svg>

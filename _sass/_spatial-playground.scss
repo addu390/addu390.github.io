@@ -8,7 +8,7 @@
   border-top: 1px solid var(--np-hair);
   padding-top: 14px;
   font-family: var(--np-text);
-  font-size: 0.86em;
+  font-size: var(--fs-ui);
   color: var(--np-ink);
 }
 
@@ -30,7 +30,7 @@
 
 .sp-knob .sp-val {
   color: var(--np-ink);
-  font-weight: 600;
+  font-weight: var(--np-ui-strong);
 }
 
 .sp-knobs .np-check {
@@ -51,7 +51,7 @@
   border-top: 1px solid var(--np-hair);
   padding-top: 12px;
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 0.82em;
+  font-size: var(--fs-ui);
   color: var(--np-ink);
   min-height: 1.2em;
   word-break: break-all;
@@ -68,7 +68,8 @@
   height: auto;
   margin: 0 auto;
   background: var(--np-paper);
-  border: 1px solid var(--np-ink);
+  border: 1px solid var(--np-line);
   cursor: crosshair;
   touch-action: none;
+  border-radius: var(--np-radius-box);
 }

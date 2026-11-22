@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" style="background: transparent; background-color: transparent; " xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1000px" height="260px" viewBox="0 0 1000 260"><style id="np-theme">:root:has(#dark:target){color-scheme:dark;fill:#ededed;color:#ededed;--np-c-000000:#ededed;--np-l-000000:#8f8f8f;--np-l-d5e8d4:#293929;--np-l-ffffff:#1f1f1f;}:root:has(#dark:target) [fill="#000000"]{fill:var(--np-l-000000)}:root:has(#dark:target) [fill="#d5e8d4"]{fill:var(--np-l-d5e8d4)}:root:has(#dark:target) [fill="#ffffff"]{fill:var(--np-l-ffffff)}:root:has(#dark:target) [stroke="#000000"]{stroke:var(--np-l-000000)}:root:has(#dark:target) text[fill="#000000"]{fill:var(--np-c-000000)}</style><g id="dark"/><defs/><g>
+
+<rect x="330" y="20" width="340" height="36" fill="#ffffff" stroke="#000000" pointer-events="all"/>
+<text x="500" y="43" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">CREATE TABLE ... ENGINE = ...</text>
+
+<path d="M 500 56 L 500 80" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 140 80 L 860 80" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 140 80 L 140 104.75" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 140 110 L 136.5 103 L 140 104.75 L 143.5 103 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 380 80 L 380 104.75" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 380 110 L 376.5 103 L 380 104.75 L 383.5 103 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 620 80 L 620 104.75" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 620 110 L 616.5 103 L 620 104.75 L 623.5 103 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 860 80 L 860 104.75" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 860 110 L 856.5 103 L 860 104.75 L 863.5 103 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+
+<rect x="40" y="110" width="200" height="120" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="140" y="134" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">MergeTree</text>
+<text x="140" y="162" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">sorted parts,</text>
+<text x="140" y="182" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">merged in the</text>
+<text x="140" y="202" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">background</text>
+
+<rect x="280" y="110" width="200" height="120" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="380" y="134" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">Log</text>
+<text x="380" y="162" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">append-only files</text>
+<text x="380" y="182" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">on disk,</text>
+<text x="380" y="202" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">no indexes</text>
+
+<rect x="520" y="110" width="200" height="120" fill="#ffffff" stroke="#000000" pointer-events="all"/>
+<text x="620" y="134" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">Integration</text>
+<text x="620" y="162" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">data in an external</text>
+<text x="620" y="182" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">system or storage</text>
+<text x="620" y="202" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">engine: S3, Kafka,</text>
+<text x="620" y="222" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">RocksDB</text>
+
+<rect x="760" y="110" width="200" height="120" fill="#ffffff" stroke="#000000" pointer-events="all"/>
+<text x="860" y="134" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">Special</text>
+<text x="860" y="162" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">depends on the</text>
+<text x="860" y="182" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">engine, such as</text>
+<text x="860" y="202" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">RAM, files or</text>
+<text x="860" y="222" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">Keeper</text>
+
+</g></svg>

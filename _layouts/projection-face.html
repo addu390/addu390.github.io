@@ -3,7 +3,7 @@ layout: default
 ---
 
 <div class="newspaper np-article np-demo">
-    {%- include np-running-head.html -%}
+    {%- include np-topline.html -%}
     <div class="pf-wrap">
         <div class="np-demo-split">
             <div class="np-demo-side">
@@ -15,9 +15,9 @@ layout: default
                 <div class="pf-featured" id="pf-featured"></div>
 
                 <div class="pf-controls">
-                    <button class="np-btn" id="pf-prev" type="button">&lsaquo; Prev</button>
+                    <button class="np-btn" id="pf-prev" type="button"><span class="np-icon np-icon--chevron-left" aria-hidden="true"></span> Prev</button>
                     <select id="projection-menu" class="np-field pf-select"></select>
-                    <button class="np-btn" id="pf-next" type="button">Next &rsaquo;</button>
+                    <button class="np-btn" id="pf-next" type="button">Next <span class="np-icon np-icon--chevron-right" aria-hidden="true"></span></button>
                     <button class="np-btn pf-shuffle" id="pf-shuffle" type="button">Shuffle</button>
                 </div>
 

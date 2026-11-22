@@ -4,7 +4,7 @@ layout: default
 {% assign briefs = site.journals | reverse %}
 
 <div class="newspaper np-article np-page np-list">
-    {%- include np-running-head.html -%}
+    {%- include np-topline.html -%}
 
     <header class="np-list-head">
         <div class="np-kicker np-article-kicker">{{ page.kicker | default: "Dispatches" }}</div>
@@ -22,5 +22,4 @@ layout: default
     <div class="np-section-title np-list-section">Latest Entries</div>
     {%- include np-briefs.html -%}
 
-    {%- include np-foot-rule.html -%}
 </div>

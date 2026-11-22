@@ -1,6 +1,5 @@
 <section class="np-series">
     <div class="np-series-head">
-        <span class="np-flag">Featured Series</span>
         <h2 class="np-series-title">{{ series_title }}</h2>
         {%- if series_standfirst -%}
         <p class="np-series-standfirst">{{ series_standfirst }}</p>
@@ -17,7 +16,7 @@
                 <span class="np-series-art"><img src="/{{ post.series_art }}" alt="" loading="lazy"></span>
                 {%- endif -%}
                 <span class="np-series-no">No. {{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
-                <span class="np-series-name">{{ label }}<span class="np-go" aria-hidden="true">&rsaquo;</span></span>
+                <span class="np-series-name">{{ label }}</span>
                 <span class="np-series-blurb">{{ post.description | default: post.excerpt | strip_html | truncatewords: 18 }}</span>
             </a>
         </li>

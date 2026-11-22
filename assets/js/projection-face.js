@@ -2,7 +2,15 @@
     "use strict";
     if (typeof d3 === "undefined") return;
 
-    var INK = "#161616", SOFT = "#cfcfcf", ACCENT = "#9c2f27", ACCENT_TINT = "rgba(156,47,39,0.10)";
+    // Colours come from the site tokens (_sass/_tokens.scss) so the canvas follows the theme.
+    var INK, SOFT, ACCENT, ACCENT_TINT;
+    function readColors() {
+        INK = npTheme.token("--np-ink");
+        SOFT = npTheme.token("--np-grid");
+        ACCENT = npTheme.token("--np-accent");
+        ACCENT_TINT = npTheme.alpha(ACCENT, 0.10);
+    }
+    readColors();
 
     var ratio = window.devicePixelRatio || 1,
         BASEW = 630 * 1.3,
@@ -305,5 +313,12 @@
         face = data;
         featuredCards.forEach(function (c) { drawMini(c.canvas, c.option); });
         select(current, false);
+    });
+
+    document.addEventListener("themechange", function () {
+        readColors();
+        if (!face) return;
+        featuredCards.forEach(function (c) { drawMini(c.canvas, c.option); });
+        if (!transitioning) redraw(path);
     });
 })();

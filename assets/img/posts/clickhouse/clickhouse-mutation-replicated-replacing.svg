@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" style="background: transparent; background-color: transparent; " xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1000px" height="270px" viewBox="0 0 1000 270"><style id="np-theme">:root:has(#dark:target){color-scheme:dark;fill:#ededed;color:#ededed;--np-c-000000:#ededed;--np-l-000000:#8f8f8f;--np-l-cee4cd:#2c3c2b;--np-l-d5e8d4:#293929;--np-l-e1d5e7:#332938;}:root:has(#dark:target) [fill="#000000"]{fill:var(--np-l-000000)}:root:has(#dark:target) [fill="#cee4cd"]{fill:var(--np-l-cee4cd)}:root:has(#dark:target) [fill="#d5e8d4"]{fill:var(--np-l-d5e8d4)}:root:has(#dark:target) [fill="#e1d5e7"]{fill:var(--np-l-e1d5e7)}:root:has(#dark:target) [stroke="#000000"]{stroke:var(--np-l-000000)}:root:has(#dark:target) text[fill="#000000"]{fill:var(--np-c-000000)}</style><g id="dark"/><defs/><g>
+
+<text x="500" y="28" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">ALTER TABLE events UPDATE url = '/docs/start' WHERE url = '/docs'</text>
+<rect x="200" y="48" width="600" height="52" fill="#e1d5e7" stroke="#000000" pointer-events="all"/>
+<text x="500.0" y="69.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">Keeper /clickhouse/tables/1/events/mutations/0000000000</text>
+<text x="500.0" y="87.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">version 3 in 202610, 1 in 202611</text>
+<rect x="40" y="130" width="300" height="40" fill="#cee4cd" stroke="#000000" pointer-events="all"/>
+<text x="190.0" y="154.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">202610_0_2_2</text>
+<path d="M 340 150 L 414.75 150.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 420 150 L 413 153.5 L 414.75 150 L 413 146.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<rect x="420" y="130" width="300" height="40" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="570.0" y="154.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">202610_0_2_2_3</text>
+<text x="740" y="155" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">rows match: rewritten</text>
+<rect x="40" y="190" width="300" height="40" fill="#cee4cd" stroke="#000000" pointer-events="all"/>
+<text x="190.0" y="214.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">202611_0_0_1</text>
+<path d="M 340 210 L 414.75 210.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 420 210 L 413 213.5 L 414.75 210 L 413 206.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
+<rect x="420" y="190" width="300" height="40" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
+<text x="570.0" y="214.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">202611_0_0_1_1</text>
+<text x="740" y="215" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">no rows match: hardlinked</text>
+<text x="500" y="258" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">Parts inserted after the mutation have higher block numbers and are not rewritten.</text>
+
+</g></svg>

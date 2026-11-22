@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" style="background: transparent; background-color: transparent; " xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1000px" height="420px" viewBox="0 0 1000 420"><style id="np-theme">:root:has(#dark:target){color-scheme:dark;fill:#ededed;color:#ededed;--np-c-000000:#ededed;--np-c-b85450:#c87a77;--np-l-000000:#8f8f8f;--np-l-b85450:#c87a77;--np-l-ecf3fd:#142235;--np-l-fff2cc:#453914;}:root:has(#dark:target) [fill="#ecf3fd"]{fill:var(--np-l-ecf3fd)}:root:has(#dark:target) [fill="#fff2cc"]{fill:var(--np-l-fff2cc)}:root:has(#dark:target) [stroke="#000000"]{stroke:var(--np-l-000000)}:root:has(#dark:target) [stroke="#b85450"]{stroke:var(--np-l-b85450)}:root:has(#dark:target) text[fill="#000000"]{fill:var(--np-c-000000)}:root:has(#dark:target) text[fill="#b85450"]{fill:var(--np-c-b85450)}</style><g id="dark"/><defs/><g>
+
+<text x="500" y="28" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">When the three small parts of 202610 qualify</text>
+<rect x="40" y="48" width="920" height="52" fill="#ecf3fd" stroke="#000000" pointer-events="all"/>
+<text x="500.0" y="69.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">(total + n x 5 MiB) / (largest + 5 MiB)  &gt;=  required factor</text>
+<text x="500.0" y="87.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">three tiny parts: (0 + 3 x 5 MiB) / (0 + 5 MiB) = 3</text>
+<path d="M 120 350 L 920 350" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 120 350 L 120 130" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 115 323.75 L 120 323.75" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<text x="110" y="327.75" fill="#000000" font-family="monospace" font-size="12px" text-anchor="end">2</text>
+<path d="M 115 271.25 L 120 271.25" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<text x="110" y="275.25" fill="#000000" font-family="monospace" font-size="12px" text-anchor="end">3</text>
+<path d="M 115 218.75 L 120 218.75" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<text x="110" y="222.75" fill="#000000" font-family="monospace" font-size="12px" text-anchor="end">4</text>
+<path d="M 115 166.25 L 120 166.25" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<text x="110" y="170.25" fill="#000000" font-family="monospace" font-size="12px" text-anchor="end">5</text>
+<path d="M 120.0 350 L 120.0 355" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<text x="120.0" y="370" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">0</text>
+<path d="M 250.0 350 L 250.0 355" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<text x="250.0" y="370" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">10 min</text>
+<path d="M 380.0 350 L 380.0 355" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<text x="380.0" y="370" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">20 min</text>
+<path d="M 510.0 350 L 510.0 355" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<text x="510.0" y="370" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">30 min</text>
+<path d="M 640.0 350 L 640.0 355" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<text x="640.0" y="370" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">40 min</text>
+<path d="M 770.0 350 L 770.0 355" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<text x="770.0" y="370" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">50 min</text>
+<path d="M 900.0 350 L 900.0 355" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<text x="900.0" y="370" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">60 min</text>
+<text x="510" y="392" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">age of the youngest part</text>
+<text x="110" y="122" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">factor</text>
+<path d="M 120.0 166.25 L 122.16666666666667 166.25" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 122.16666666666667 166.25 L 900.0 323.75" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<text x="315.0" y="179.375" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">required factor: 5 at 10 s, 2 at 3,600 s</text>
+<path d="M 120.0 271.25 L 900.0 271.25" fill="none" stroke="#b85450" stroke-miterlimit="10" stroke-dasharray="4 4"/>
+<text x="185.0" y="263.25" fill="#b85450" font-family="monospace" font-size="12px" text-anchor="start">the three parts: 3</text>
+<path d="M 640.65 271.25 L 640.65 350" fill="none" stroke="#000000" stroke-miterlimit="10" stroke-dasharray="2 2"/>
+<rect x="634.65" y="265.25" width="12" height="12" fill="#fff2cc" stroke="#000000" pointer-events="all"/>
+<text x="628.65" y="295.25" fill="#000000" font-family="monospace" font-size="12px" text-anchor="end">qualify at about 2,400 s</text>
+
+</g></svg>

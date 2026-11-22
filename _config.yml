@@ -1,4 +1,4 @@
-title: "PYBLOG"
+title: "PyBlog"
 email: 390.adesh@gmail.com
 donate_link: https://www.buymeacoffee.com/pyblog
 baseurl: ""
@@ -19,8 +19,6 @@ disqus: purelog-jekyll
 
 author: Adesh Nalpet Adimurthy
 author_pic: assets/img/profile/luffy_avatar.png
-paginate: 11
-paginate_path: "/:num/"
 
 markdown: kramdown
 
@@ -36,7 +34,6 @@ theme: null
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
-  - jekyll-paginate
   - jekyll-sitemap
   - jekyll-archives
 permalink: /:title
@@ -59,7 +56,7 @@ defaults:
       path: ""
       type: journals
     values:
-      layout: journal-entry
+      layout: post
       content-type: journals
 
 collections:

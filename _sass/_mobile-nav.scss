@@ -14,8 +14,8 @@
     top: 0;
     z-index: 997;
     padding: 4px 9px;
-    background: #ffffff;
-    border-bottom: 1px solid #161616;
+    background: var(--np-paper);
+    border-bottom: 1px solid var(--np-line);
   }
 
   .mobile-nav-toggle,
@@ -28,14 +28,14 @@
     padding: 8px;
     background: transparent;
     border: 0;
-    color: #161616;
+    color: var(--np-ink);
     cursor: pointer;
   }
 
+  // Top bar icons are 20px; same outline set as everywhere else.
   .mobile-icon {
-    width: 21px;
-    height: 21px;
-    fill: #161616;
+    width: 20px;
+    height: 20px;
   }
 
   .mobile-nav-bars,
@@ -44,7 +44,7 @@
     display: block;
     width: 22px;
     height: 2px;
-    background: #161616;
+    background: var(--np-ink);
   }
 
   .mobile-nav-bars {
@@ -71,14 +71,32 @@
     align-items: center;
   }
 
+  .mobile-actions .np-theme-toggle {
+    min-width: 40px;
+    min-height: 40px;
+    margin: 0;
+    padding: 8px;
+    color: var(--np-ink);
+  }
+
+  .mobile-actions .np-theme-icon {
+    width: 20px;
+    height: 20px;        // stroke stays 2.25, scaled like the 20px search icon beside it
+  }
+
+  // The mobile top bar has its own toggle.
+  .np-topline .np-theme-toggle {
+    display: none;
+  }
+
   .mobile-search-panel {
     display: block;
     position: sticky;
     top: 48px;
     z-index: 996;
     padding: 10px 18px;
-    background: #ffffff;
-    border-bottom: 1px solid #161616;
+    background: var(--np-paper);
+    border-bottom: 1px solid var(--np-line);
   }
 
   .mobile-search-panel[hidden] {
@@ -89,16 +107,16 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    border: 1px solid #161616;
-    background: #f5f5f5;
-    padding: 7px 10px;
+    box-sizing: border-box;
+    height: 32px;
+    border: 1px solid var(--np-line);
+    background: var(--np-paper);
+    padding: 0 12px;
+    border-radius: var(--np-radius-pill);
   }
 
   .mobile-search-icon {
-    width: 15px;
-    height: 15px;
-    flex: none;
-    fill: #555555;
+    color: var(--np-soft);
   }
 
   #search-input-mobile {
@@ -106,83 +124,76 @@
     border: 0;
     background: transparent;
     outline: none;
-    font-family: "Open Sans", "PT Sans", Calibri, Tahoma, sans-serif;
-    font-size: 16px;
-    letter-spacing: 0.02em;
-    color: #161616;
+    font-family: var(--np-text);
+    font-size: var(--fs-copy);   // 16px keeps iOS from zooming the field
+    color: var(--np-ink);
   }
 
   #search-input-mobile::placeholder {
-    color: #555555;
-    font-style: italic;
+    color: var(--np-soft);
   }
 
   .mobile-search-results {
     list-style: none;
-    margin: 8px 0 0 0;
+    margin: var(--sp-2) 0 0 0;
     padding: 0;
     max-height: 50vh;
     overflow-y: auto;
-    border-top: 2px solid #161616;
   }
 
   .mobile-search-results .search_res {
     list-style: none;
-    border-bottom: 1px solid #dcdcdc;
   }
 
-  .mobile-search-results .search_res:last-child {
-    border-bottom: 0;
-  }
-
+  // Same row as the menu items: 44px touch target.
   .mobile-search-results .search_res a {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding: 7px 4px;
+    padding: 10px 12px;
+    border-radius: var(--np-radius);
     text-decoration: none;
     transition: background 0.15s ease;
   }
 
   .mobile-search-results .search_res a:hover {
-    background: rgba(156, 47, 39, 0.07);
+    background: var(--np-accent-tint);
   }
 
   .mobile-search-results .search-res-title {
-    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-    font-weight: 700;
-    font-size: 15px;
-    line-height: 1.15;
-    color: #161616;
+    font-family: var(--np-text);
+    font-weight: 400;
+    font-size: var(--fs-copy);
+    line-height: var(--lh-copy);
+    color: var(--np-ink);
     margin: 0;
   }
 
   .mobile-search-results .search_res a:hover .search-res-title {
-    color: #9c2f27;
+    color: var(--np-accent);
   }
 
   .mobile-search-results .search-res-date {
-    font-family: "Open Sans", "PT Sans", Calibri, Tahoma, sans-serif;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #555555;
+    font-family: var(--np-text);
+    font-size: var(--fs-ui);
+    line-height: var(--lh-ui);
+    letter-spacing: normal;
+    color: var(--np-soft);
   }
 
   .mobile-search-results .search_res > p {
     margin: 0;
-    padding: 7px 4px;
-    font-family: "Open Sans", "PT Sans", Calibri, Tahoma, sans-serif;
-    font-style: italic;
-    font-size: 15px;
-    color: #555555;
+    padding: 10px 12px;
+    font-family: var(--np-text);
+    font-size: var(--fs-copy);
+    line-height: var(--lh-copy);
+    color: var(--np-soft);
   }
 
   .mobile-nav-overlay {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.45);
+    background: var(--np-overlay);
     opacity: 0;
     transition: opacity 0.25s ease;
     z-index: 998;
@@ -206,9 +217,9 @@
     width: 82%;
     max-width: 320px;
     z-index: 999;
-    background: #ffffff;
-    color: #161616;
-    border-right: 1px solid #161616;
+    background: var(--np-paper);
+    color: var(--np-ink);
+    border-right: 1px solid var(--np-line);
     transform: translateX(-100%);
     transition: transform 0.25s ease;
     overflow-y: auto;
@@ -223,16 +234,16 @@
   .mobile-nav-masthead {
     text-align: center;
     padding: 1.5em 1em 1em;
-    border-bottom: 3px double #161616;
+    border-bottom: 1px solid var(--np-line);
   }
 
   .mobile-nav-name {
     display: block;
-    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-    font-weight: 900;
+    font-family: var(--np-display);
+    font-weight: var(--np-display-heavy);
     font-size: 2em;
     letter-spacing: 0.02em;
-    color: #161616;
+    color: var(--np-ink);
     text-decoration: none;
     line-height: 1.2;
   }
@@ -247,48 +258,38 @@
     height: 7px;
   }
 
-  .mobile-nav-est {
-    margin: 9px 0 0;
-    font-family: "Open Sans", "PT Sans", Calibri, Tahoma, sans-serif;
-    font-style: italic;
-    font-size: 12px;
-    letter-spacing: 0.03em;
-    color: #555555;
-  }
-
+  // Menu items are rows (.claude/design-system.md), taller for touch.
   .mobile-nav-list {
     margin: 0;
-    padding: 0;
+    padding: 8px;
     list-style: none;
-  }
-
-  .mobile-nav-list li {
-    border-bottom: 1px solid #dcdcdc;
   }
 
   .mobile-nav-list a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 15px 22px;
-    color: #161616;
-    font-family: "Open Sans", "PT Sans", Calibri, Tahoma, sans-serif;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    font-size: 14px;
+    padding: 10px 12px;   // 16/24 text + 20px = 44px touch target
+    border-radius: var(--np-radius);
+    color: var(--np-ink);
+    font-family: var(--np-text);
+    font-weight: 400;
+    letter-spacing: normal;
+    font-size: var(--fs-copy);
+    line-height: var(--lh-copy);
     text-decoration: none;
+    transition: background 0.15s ease;
   }
 
   .mobile-nav-list a::after {
-    content: "\203A";
-    color: #b9b9b9;
-    font-weight: 400;
+    transform: rotate(-90deg);
+    color: var(--np-soft);
   }
 
   .mobile-nav-list a:hover,
   .mobile-nav-list a:focus {
-    color: #9c2f27;
+    background: var(--np-accent-tint);
+    color: var(--np-ink);
     text-decoration: none;
   }
 
@@ -309,13 +310,13 @@
   }
 
   .mobile-nav-footer .figure-header {
-    color: #555555;
-    font-family: "Open Sans", "PT Sans", Calibri, Tahoma, sans-serif;
-    font-size: 13px;
+    color: var(--np-soft);
+    font-family: var(--np-text);
+    font-size: var(--fs-ui);
   }
 
   .mobile-nav-footer .figure-header a {
-    color: #161616;
+    color: var(--np-ink);
     text-decoration: underline;
   }
 
@@ -323,12 +324,5 @@
     overflow: hidden;
   }
 
-  .pagination {
-    position: static;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    margin: 8px auto 24px;
-    padding: 8px;
-  }
+  
 }

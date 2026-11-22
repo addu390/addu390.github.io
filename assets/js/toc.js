@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const toc = document.getElementById('toc');
   const tocContainer = toc.parentElement;
   const headers = Array.from(document.querySelectorAll('.content summary, .content h2, .content h3, .content .header'))
-    .filter(el => !el.textContent.includes('Relevant Packages and Classes'));
+    .filter(el => !(el.tagName === 'SUMMARY' && el.closest('details.text-container')));
 
   const headersToInclude = Array.from(headers).slice(0, -1);
 

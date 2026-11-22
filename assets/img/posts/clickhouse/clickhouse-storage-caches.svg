@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" style="background: transparent; background-color: transparent; " xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1000px" height="370px" viewBox="0 0 1000 370"><style id="np-theme">:root:has(#dark:target){color-scheme:dark;fill:#ededed;color:#ededed;--np-c-000000:#ededed;--np-l-000000:#8f8f8f;--np-l-dae8fc:#16263d;}:root:has(#dark:target) [fill="#dae8fc"]{fill:var(--np-l-dae8fc)}:root:has(#dark:target) [stroke="#000000"]{stroke:var(--np-l-000000)}:root:has(#dark:target) text[fill="#000000"]{fill:var(--np-c-000000)}</style><g id="dark"/><defs/><g>
+
+<text x="500" y="28" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">Caches of one server</text>
+<rect x="20" y="50" width="240" height="34" fill="#dae8fc" stroke="#000000" pointer-events="all"/>
+<text x="140.0" y="71.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">query result cache</text>
+<text x="280" y="72" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">SELECT results for a minute, not invalidated by inserts</text>
+<text x="980" y="72" fill="#000000" font-family="monospace" font-size="12px" text-anchor="end">off</text>
+<rect x="20" y="94" width="240" height="34" fill="#dae8fc" stroke="#000000" pointer-events="all"/>
+<text x="140.0" y="115.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">query condition cache</text>
+<text x="280" y="116" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">granules that can match, per part and condition</text>
+<text x="980" y="116" fill="#000000" font-family="monospace" font-size="12px" text-anchor="end">on</text>
+<rect x="20" y="138" width="240" height="34" fill="#dae8fc" stroke="#000000" pointer-events="all"/>
+<text x="140.0" y="159.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">primary index</text>
+<text x="280" y="160" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">index of each part, loaded on first use</text>
+<text x="980" y="160" fill="#000000" font-family="monospace" font-size="12px" text-anchor="end">kept per part</text>
+<rect x="20" y="182" width="240" height="34" fill="#dae8fc" stroke="#000000" pointer-events="all"/>
+<text x="140.0" y="203.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">mark cache</text>
+<text x="280" y="204" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">marks of recently read parts</text>
+<text x="980" y="204" fill="#000000" font-family="monospace" font-size="12px" text-anchor="end">5 GiB</text>
+<rect x="20" y="226" width="240" height="34" fill="#dae8fc" stroke="#000000" pointer-events="all"/>
+<text x="140.0" y="247.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">uncompressed cache</text>
+<text x="280" y="248" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">decompressed blocks of small reads</text>
+<text x="980" y="248" fill="#000000" font-family="monospace" font-size="12px" text-anchor="end">off</text>
+<rect x="20" y="270" width="240" height="34" fill="#dae8fc" stroke="#000000" pointer-events="all"/>
+<text x="140.0" y="291.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">page cache</text>
+<text x="280" y="292" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">blocks of remote files, in memory</text>
+<text x="980" y="292" fill="#000000" font-family="monospace" font-size="12px" text-anchor="end">off</text>
+<rect x="20" y="314" width="240" height="34" fill="#dae8fc" stroke="#000000" pointer-events="all"/>
+<text x="140.0" y="335.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">filesystem cache</text>
+<text x="280" y="336" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">pieces of remote objects, on local disk</text>
+<text x="980" y="336" fill="#000000" font-family="monospace" font-size="12px" text-anchor="end">set per disk</text>
+
+</g></svg>

@@ -7,8 +7,8 @@
         var h = 0;
         for (var ci = 0; ci < name.length; ci++) h = (Math.imul(h, 31) + name.charCodeAt(ci)) | 0;
         h = h >>> 0;
-        var reds = ["#d97b70", "#b23c31", "#9c2f27", "#7f1d17"];
-        var color = reds[h % reds.length];
+        var tones = ["#8f8f8f", "#6b6b6b", "#4d4d4d", "#2e2e2e"];
+        var color = tones[h % tones.length];
         var svg = '<svg viewBox="0 0 5 5" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">';
         for (var col = 0; col < 3; col++) {
             for (var row = 0; row < 5; row++) {

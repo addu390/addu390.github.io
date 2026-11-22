@@ -6,8 +6,7 @@ title: "Page Not Found"
 
 <div class="newspaper">
 
-    {%- include np-colorbar.html -%}
-    {%- include masthead.html -%}
+    {%- include np-topline.html -%}
 
     <div class="np-frontpage">
         <article class="np-col np-lead">
@@ -21,11 +20,10 @@ title: "Page Not Found"
                     Try the search, browse the recent posts, or head back to the front page. If you think
                     this is a broken link on my end, <a href="/contact">let me know</a>.</p>
             </div>
-            <p class="np-readon"><a href="/">Back to the Front Page &rarr;</a></p>
+            <p class="np-readon"><a href="/">Back to the Front Page <span class="np-icon np-icon--chevron-right" aria-hidden="true"></span></a></p>
         </article>
 
         <section class="np-col">
-            <div class="np-section-title">From the Archives</div>
             {%- assign briefs = site.posts | slice: 0, 3 -%}
             {%- include np-brief-list.html briefs=briefs -%}
         </section>
@@ -39,7 +37,6 @@ title: "Page Not Found"
         </aside>
     </div>
 
-    {%- include np-foot-rule.html -%}
 
     <script src="{{ '/assets/js/lava-preview.js' | relative_url }}" defer></script>
     <script>
