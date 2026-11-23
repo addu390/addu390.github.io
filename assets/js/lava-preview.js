@@ -835,6 +835,24 @@
     }
     render();
 
+    // Refit whenever the canvas's displayed size changes, not only on window resize:
+    // on phones the sidebar is hidden at load (0x0 canvas) and opens later as a sheet.
+    if ("ResizeObserver" in window) {
+        new ResizeObserver(function () {
+            fit();
+            render();
+        }).observe(canvas);
+    } else {
+        var resizeTimer = null;
+        window.addEventListener("resize", function () {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function () {
+                fit();
+                render();
+            }, 150);
+        });
+    }
+
     var reduce = window.matchMedia &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
@@ -846,14 +864,6 @@
         }, { threshold: 0.05 }).observe(canvas);
     }
 
-    var resizeTimer = null;
-    window.addEventListener("resize", function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(function () {
-            fit();
-            render();
-        }, 150);
-    });
 
     var FRAME_MS = 32;
     var last = performance.now();

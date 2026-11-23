@@ -1,34 +1,21 @@
 {%- comment -%}
-  Phones (below 48em): the top line becomes a sticky bar with the brand, theme toggle,
-  search and menu. Search uses the sidebar's search field and result rows; the menu
-  holds the sidebar's own sections and Almanac panels.
+  Phones (below 48em): a sticky top bar with the brand, the theme toggle and, on pages
+  that have a sidebar on desktop (front page, posts, 404), a button that opens that same
+  sidebar as a sheet. No separate menu: the phone shows what the desktop shows.
 {%- endcomment -%}
+{%- assign has_sidebar = false -%}
+{%- if page.layout == "home" or page.layout == "post" or page.permalink == "/404.html" -%}{%- assign has_sidebar = true -%}{%- endif -%}
 <header class="mobile-topbar">
     {%- include np-brand.html -%}
     <div class="mobile-actions">
         {%- include theme-toggle.html -%}
-        <button class="mobile-search-toggle" type="button" aria-label="Search" aria-controls="mobileSearchPanel" aria-expanded="false">
-            <span class="np-icon np-icon--search mobile-icon" aria-hidden="true"></span>
+        {%- if has_sidebar -%}
+        <button class="mobile-sidebar-toggle" type="button" aria-label="Open sidebar" aria-controls="np-sidebar" aria-expanded="false">
+            <span class="np-icon np-icon--sidebar mobile-icon" aria-hidden="true"></span>
         </button>
-        <button class="mobile-nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">
-            <span class="mobile-nav-bars" aria-hidden="true"></span>
-        </button>
+        {%- endif -%}
     </div>
 </header>
-
-<div id="mobileSearchPanel" class="mobile-search-panel" hidden>
-    <label class="np-search-field">
-        <span class="np-icon np-icon--search np-search-icon" aria-hidden="true"></span>
-        <input id="search-input-mobile" type="text" autocomplete="off" placeholder="Search the archives" aria-label="Search posts">
-    </label>
-    <ul id="results-container-mobile" class="np-results" style="display: none;"></ul>
-</div>
-
-<div class="mobile-nav-overlay" hidden></div>
-
-<nav id="mobileNav" class="mobile-nav" aria-label="Site" aria-hidden="true">
-    {%- include np-sections.html -%}
-    {%- include np-almanac.html text_only=true -%}
-</nav>
-
-<script src="{{ '/assets/js/mobile-nav.js' | relative_url }}"></script>
+{%- if has_sidebar %}
+<script src="{{ '/assets/js/mobile-nav.js' | relative_url }}" defer></script>
+{%- endif -%}

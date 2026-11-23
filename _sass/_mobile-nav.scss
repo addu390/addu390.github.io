@@ -1,12 +1,11 @@
-// Phones (below 48em, the Pure grid's md breakpoint): the page top line becomes a
-// sticky top bar (_includes/mobile-nav.html) with the brand on the left and the theme
-// toggle, search and menu on the right. Search and the menu reuse the sidebar's
-// components: the search field and result rows, the sections and Almanac panels.
+// Phones (below 48em, the Pure grid's md breakpoint): the page top line becomes a sticky
+// top bar (_includes/mobile-nav.html): the brand on the left, the theme toggle and the
+// sidebar button on the right. The button opens the page's own desktop sidebar
+// ([data-sidebar]) as a full-width sheet under the bar, so the phone shows the same
+// components as the desktop: search, sections and Almanac on the front page; Choices
+// and the table of contents on posts.
 
-.mobile-topbar,
-.mobile-search-panel,
-.mobile-nav,
-.mobile-nav-overlay {
+.mobile-topbar {
   display: none;
 }
 
@@ -31,8 +30,7 @@
 
   // Icon buttons: 40px touch targets around 20px icons.
   .mobile-actions .np-theme-toggle,
-  .mobile-search-toggle,
-  .mobile-nav-toggle {
+  .mobile-sidebar-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -49,8 +47,7 @@
   }
 
   .mobile-actions .np-theme-toggle:hover,
-  .mobile-search-toggle:hover,
-  .mobile-nav-toggle:hover {
+  .mobile-sidebar-toggle:hover {
     background: var(--np-accent-tint);
   }
 
@@ -60,134 +57,29 @@
     height: 20px;
   }
 
-  // Menu icon: three 1.5px lines, the stroke of the other icons at 20px.
-  .mobile-nav-bars,
-  .mobile-nav-bars::before,
-  .mobile-nav-bars::after {
+  // The sheet: the page's sidebar, full width under the bar, the page gutter inside.
+  body.np-sidebar-open [data-sidebar] {
     display: block;
-    width: 18px;
-    height: 1.5px;
-    border-radius: 1px;
-    background: currentColor;
-  }
-
-  .mobile-nav-bars {
-    position: relative;
-  }
-
-  .mobile-nav-bars::before,
-  .mobile-nav-bars::after {
-    content: "";
-    position: absolute;
+    position: fixed;
+    top: 56px;
     left: 0;
-  }
-
-  .mobile-nav-bars::before {
-    top: -6px;
-  }
-
-  .mobile-nav-bars::after {
-    top: 6px;
-  }
-
-  // Open: the three lines become a close (x) icon.
-  .mobile-nav-bars,
-  .mobile-nav-bars::before,
-  .mobile-nav-bars::after {
-    transition: transform 0.2s ease, top 0.2s ease, background-color 0.2s ease;
-  }
-
-  .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-bars {
-    background-color: transparent;
-  }
-
-  .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-bars::before {
-    top: 0;
-    transform: rotate(45deg);
-  }
-
-  .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-bars::after {
-    top: 0;
-    transform: rotate(-45deg);
-  }
-
-  // Search: the sidebar search field and result panel, under the top bar.
-  .mobile-search-panel {
-    display: block;
-    position: sticky;
-    top: 56px;
-    z-index: 996;
-    padding: var(--sp-3) 18px;
-    background: var(--np-paper);
-    border-bottom: 1px solid var(--np-line);
-  }
-
-  .mobile-search-panel[hidden] {
-    display: none;
-  }
-
-  // 16px keeps iOS Safari from zooming into the field.
-  #search-input-mobile {
-    font-size: var(--fs-copy);
-  }
-
-  .mobile-search-panel .np-results {
-    max-height: 60vh;
-    overflow-y: auto;
-  }
-
-  // Menu: a panel sliding in from the right, below the top bar (so the menu button
-  // stays reachable to close it), with the sidebar's sections and Almanac.
-  .mobile-nav-overlay {
-    display: block;
-    position: fixed;
-    inset: 56px 0 0;
-    z-index: 998;
-    background: var(--np-overlay);
-    opacity: 0;
-    transition: opacity 0.25s ease;
-  }
-
-  .mobile-nav-overlay.open {
-    opacity: 1;
-  }
-
-  .mobile-nav-overlay[hidden] {
-    display: none;
-  }
-
-  .mobile-nav {
-    display: block;
-    position: fixed;
-    top: 56px;
     right: 0;
     bottom: 0;
-    z-index: 999;
-    width: min(var(--np-side-box) + 2 * var(--sp-4), 88%);
-    padding: var(--sp-4);
+    z-index: 996;
+    width: auto;
+    max-width: none;
+    margin: 0 !important;
+    padding: var(--sp-4) 18px var(--sp-8);
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     background: var(--np-paper);
-    border-left: 1px solid var(--np-line);
-    transform: translateX(100%);
-    transition: transform 0.25s ease;
   }
 
-  .mobile-nav.open {
-    transform: translateX(0);
+  body.np-sidebar-open [data-sidebar] .np-toc-box {
+    margin: 0;
   }
 
-  body.mobile-nav-open {
+  body.np-sidebar-open {
     overflow: hidden;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mobile-nav,
-  .mobile-nav-overlay,
-  .mobile-nav-bars,
-  .mobile-nav-bars::before,
-  .mobile-nav-bars::after {
-    transition: none;
   }
 }

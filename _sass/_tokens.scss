@@ -11,7 +11,6 @@
   // core
   --np-ink: #ededed;
   --np-soft: #a1a1a1;
-  --np-faint: #4a4a4a;
   --np-muted: #8f8f8f;
   --np-grid: #333333;
   --np-paper: #0a0a0a;
@@ -24,7 +23,6 @@
   --np-lead-tint: #111111;
   --np-scroll-thumb: #2e2e2e;
   --np-overlay: rgba(0, 0, 0, 0.65);
-  --np-shadow: rgba(0, 0, 0, 0.6);
   --np-cb-k: #ededed;
   --np-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a1a1a1' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
   --np-img-bg: transparent;
@@ -55,7 +53,6 @@
   // core colours
   --np-ink: #161616;
   --np-soft: #555555;
-  --np-faint: #b9b9b9;      // arrows and other quiet marks
   --np-muted: #8a8a8a;      // code comments, secondary canvas marks
   --np-grid: #cfcfcf;       // canvas grid lines (map graticules)
   --np-paper: #ffffff;
@@ -68,7 +65,6 @@
   --np-lead-tint: #fafafa;    // resting tint of the front-page lead card (lighter than hover)
   --np-scroll-thumb: #e1e1e1;
   --np-overlay: rgba(0, 0, 0, 0.45);
-  --np-shadow: rgba(0, 0, 0, 0.2);
   --np-underline: color-mix(in srgb, var(--np-ink) 40%, transparent);
   --np-cb-k: #262626;       // the black bar of the colour bar
   --np-code-text: #1f1f1f;  // syntax highlighting (assets/css/code.css)
@@ -92,6 +88,8 @@
   // icons: one outline set (16px, 1.5px stroke), drawn as masks in currentColor
   --np-icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
   --np-icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7' cy='7' r='4.5'/%3E%3Cpath d='m10.5 10.5 3.5 3.5'/%3E%3C/svg%3E");
+  --np-icon-sidebar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2.75' width='12' height='10.5' rx='2'/%3E%3Cpath d='M10 2.75v10.5'/%3E%3C/svg%3E");  // show the page's sidebar
+  --np-icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4l8 8M12 4l-8 8'/%3E%3C/svg%3E");
   --np-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23555555' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");  // selects cannot hold a mask
   --np-focus-ring: 0 0 0 2px var(--np-paper), 0 0 0 4px var(--np-ink);
 

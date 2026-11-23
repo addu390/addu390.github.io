@@ -139,20 +139,6 @@ code {
   font-weight: 700;
 }
 
-.card {
-  box-shadow: 0 4px 8px 0 var(--np-shadow);
-  transition: 0.3s;
-  border-radius: 5px;
-}
-
-.card:hover {
-  box-shadow: 0 8px 16px 0 var(--np-shadow);
-}
-
-.card-container {
-  padding: 2px 16px;
-}
-
 .text-container {
   border: 1px solid var(--np-line);
   padding: 10px 15px 10px 15px;
@@ -322,6 +308,16 @@ select.np-field:focus-visible,
 .np-icon--search {
   -webkit-mask-image: var(--np-icon-search);
   mask-image: var(--np-icon-search);
+}
+
+.np-icon--sidebar {
+  -webkit-mask-image: var(--np-icon-sidebar);
+  mask-image: var(--np-icon-sidebar);
+}
+
+.np-icon--close {
+  -webkit-mask-image: var(--np-icon-close);
+  mask-image: var(--np-icon-close);
 }
 
 // Chevrons drawn by CSS (navigation rows, collapsibles) use the same icon.

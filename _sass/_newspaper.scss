@@ -594,8 +594,8 @@ a.np-brand .np-copyright {
     hyphens: none;
   }
 
-  .np-article .posts-right-bar,
-  .np-article .np-toc-box.sidebar-toc-div {
+  // The sidebar opens as a sheet from the top bar (_sass/_mobile-nav.scss).
+  .np-article .posts-right-bar {
     display: none;
   }
 
