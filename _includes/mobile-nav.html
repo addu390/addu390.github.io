@@ -1,47 +1,34 @@
+{%- comment -%}
+  Phones (below 48em): the top line becomes a sticky bar with the brand, theme toggle,
+  search and menu. Search uses the sidebar's search field and result rows; the menu
+  holds the sidebar's own sections and Almanac panels.
+{%- endcomment -%}
 <header class="mobile-topbar">
-    <button class="mobile-nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
-        <span class="mobile-nav-bars" aria-hidden="true"></span>
-    </button>
-
+    {%- include np-brand.html -%}
     <div class="mobile-actions">
         {%- include theme-toggle.html -%}
-        <button class="mobile-search-toggle" type="button" aria-label="Toggle search" aria-controls="mobileSearchPanel" aria-expanded="false">
+        <button class="mobile-search-toggle" type="button" aria-label="Search" aria-controls="mobileSearchPanel" aria-expanded="false">
             <span class="np-icon np-icon--search mobile-icon" aria-hidden="true"></span>
+        </button>
+        <button class="mobile-nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">
+            <span class="mobile-nav-bars" aria-hidden="true"></span>
         </button>
     </div>
 </header>
 
 <div id="mobileSearchPanel" class="mobile-search-panel" hidden>
-    <label class="mobile-search-field">
-        <span class="np-icon np-icon--search mobile-search-icon" aria-hidden="true"></span>
+    <label class="np-search-field">
+        <span class="np-icon np-icon--search np-search-icon" aria-hidden="true"></span>
         <input id="search-input-mobile" type="text" autocomplete="off" placeholder="Search the archives" aria-label="Search posts">
     </label>
-    <ul id="results-container-mobile" class="mobile-search-results" style="display: none;"></ul>
+    <ul id="results-container-mobile" class="np-results" style="display: none;"></ul>
 </div>
 
 <div class="mobile-nav-overlay" hidden></div>
 
-<nav id="mobileNav" class="mobile-nav" aria-label="Primary navigation" aria-hidden="true">
-    <div class="mobile-nav-masthead">
-        <a class="mobile-nav-name" href="/">PyBlog</a>
-        <div class="np-colorbar mobile-nav-colorbar" aria-hidden="true">
-            <span class="np-cb-c"></span><span class="np-cb-m"></span><span class="np-cb-y"></span><span class="np-cb-k"></span><span class="np-cb-r"></span><span class="np-cb-g"></span><span class="np-cb-b"></span>
-        </div>
-    </div>
-
-    <ul class="mobile-nav-list">
-        <li><a href="/">Front Page</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="/journals">Journal</a></li>
-        <li><a href="/contact">Contact</a></li>
-        <li><a href="/privacy">Privacy Policy</a></li>
-        <li><a href="/tags">Tags</a></li>
-        <li><a href="/archive">Archive</a></li>
-    </ul>
-
-    <div class="mobile-nav-footer">
-        {%- include sidebar-footer.html -%}
-    </div>
+<nav id="mobileNav" class="mobile-nav" aria-label="Site" aria-hidden="true">
+    {%- include np-sections.html -%}
+    {%- include np-almanac.html text_only=true -%}
 </nav>
 
 <script src="{{ '/assets/js/mobile-nav.js' | relative_url }}"></script>

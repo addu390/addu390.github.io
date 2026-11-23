@@ -1,7 +1,6 @@
 ---
 layout: page
 title: Privacy Policy
-kicker: Notice
 permalink: /privacy/
 author: Adesh Nalpet Adimurthy
 date: 2024-06-25

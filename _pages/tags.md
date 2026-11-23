@@ -1,8 +1,7 @@
 ---
 layout: index
-title: Subject Index
-kicker: Index
-deck: "Every dispatch, filed by subject. The back-of-book index."
+title: Tags
+deck: Posts grouped by tag.
 permalink: /tags/
 content-type: eg
 ---

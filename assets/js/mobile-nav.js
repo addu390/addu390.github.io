@@ -84,8 +84,8 @@ document.addEventListener('DOMContentLoaded', function () {
       var q = query.trim().toLowerCase();
       if (!q) { mResults.style.display = 'none'; mResults.innerHTML = ''; return; }
       mResults.style.display = 'block';
-      if (loadFailed) { mResults.innerHTML = "<li class='search_res' style='list-style: none;'><p>Search is unavailable.</p></li>"; return; }
-      if (!searchData) { mResults.innerHTML = "<li class='search_res' style='list-style: none;'><p>Loading…</p></li>"; return; }
+      if (loadFailed) { mResults.innerHTML = "<li class='np-search-empty'>Search is unavailable.</li>"; return; }
+      if (!searchData) { mResults.innerHTML = "<li class='np-search-empty'>Loading…</li>"; return; }
 
       var words = q.split(/\s+/);
       var hits = [];
@@ -100,15 +100,14 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       if (!hits.length) {
-        mResults.innerHTML = "<li class='search_res' style='list-style: none;'><p>No results found. Try another search.</p></li>";
+        mResults.innerHTML = "<li class='np-search-empty'>No posts found.</li>";
         return;
       }
+      // Same rows as the sidebar search (_includes/np-search.html).
       mResults.innerHTML = hits.map(function (it) {
-        return "<li class='search_res' style='list-style: none;'>"
-          + "<a href='" + escapeHtml(it.url) + "'>"
-          + "<p class='search-res-title'>" + escapeHtml(it.title) + "</p>"
-          + "<span class='search-res-date'>" + escapeHtml(it.date) + "</span>"
-          + "</a></li>";
+        return "<li class='np-search-res'><a href='" + escapeHtml(it.url) + "'>"
+          + "<span class='np-search-res-title'>" + escapeHtml(it.title) + "</span>"
+          + "<span class='np-search-res-date'>" + escapeHtml(it.date) + "</span></a></li>";
       }).join('');
     }
 

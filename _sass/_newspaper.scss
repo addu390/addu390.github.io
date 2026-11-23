@@ -59,8 +59,8 @@
 .np-frontpage {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) var(--np-side-box);
-  gap: 0 24px;   // Vercel blog: 24px between columns
-  margin-top: 22px;
+  gap: 0 var(--sp-6);   // Vercel blog: 24px between columns
+  margin-top: var(--sp-6);
 }
 
 // "Show more posts" spans the two post columns (assets/js/load-more.js).
@@ -72,16 +72,6 @@
 
 .np-col {
   min-width: 0;
-}
-
-.np-kicker {
-  font-family: var(--np-text);
-  text-transform: uppercase;
-  letter-spacing: var(--np-label-tracking);
-  font-size: var(--fs-label);
-  line-height: var(--lh-label);
-  color: var(--np-soft);
-  margin-bottom: var(--sp-2);
 }
 
 .np-lead-head {
@@ -96,16 +86,6 @@
 .np-lead-head a {
   color: var(--np-ink);
   text-decoration: none;
-}
-
-.np-deck {
-  font-family: var(--np-text);
-  font-size: var(--fs-copy);
-  line-height: var(--lh-copy);
-  color: var(--np-soft);
-  margin: 0 0 var(--sp-3);
-  padding-bottom: var(--sp-3);
-  border-bottom: 1px solid var(--np-hair);
 }
 
 .np-body {
@@ -164,20 +144,6 @@
 .np-lead-preview em {
   color: var(--np-soft);
   text-decoration: none;
-}
-
-.np-section-title {
-  font-family: var(--np-display);
-  font-weight: var(--np-display-bold);
-  font-size: var(--fs-label);
-  line-height: var(--lh-label);
-  letter-spacing: var(--np-label-tracking);
-  text-align: center;
-  border-top: 1px solid var(--np-line);
-  border-bottom: 1px solid var(--np-line);
-  padding: 4px 0;
-  margin: 0 0 12px;
-  text-transform: uppercase;
 }
 
 // Listing meta line (_includes/np-meta.html), Vercel style: date, then category.
@@ -385,48 +351,6 @@
   color: var(--np-ink);
 }
 
-// "More" row: styled like the section links above it.
-.np-more-sections summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-  list-style: none;
-  padding: var(--np-row-pad);
-  padding-right: 8px;   // chevron sits where the link chevrons sit (right: 8px)
-  border-radius: var(--np-radius);
-  font-family: var(--np-text);
-  font-size: var(--fs-ui);
-  line-height: var(--lh-ui);
-  color: var(--np-soft);
-  user-select: none;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.np-more-sections summary::-webkit-details-marker {
-  display: none;
-}
-
-// Same chevron as the links above, turned to point down (up when open).
-.np-more-sections summary .np-more-caret {
-  color: var(--np-soft);
-}
-
-.np-more-sections[open] summary .np-more-caret {
-  transform: rotate(180deg);
-}
-
-.np-more-sections summary:hover {
-  background: var(--np-accent-tint);
-  color: var(--np-ink);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .np-more-sections summary .np-more-caret {
-    transition: none;
-  }
-}
-
 .np-almanac .np-play-card {
   display: block;
   text-decoration: none;
@@ -450,7 +374,7 @@
 }
 
 .np-404-path {
-  font-family: "Courier New", Courier, monospace;
+  font-family: var(--np-mono);
   font-size: var(--fs-ui);
   background: var(--np-paper-2);
   border: 1px solid var(--np-hair);
@@ -535,11 +459,12 @@
   display: none;
 }
 
-// Colour bar and copyright as one block. Spacing is fixed here so page
-// styles (line-height, link colours) cannot change it.
-.newspaper .np-brand,
-.newspaper .np-brand:hover,
-.newspaper .np-brand:focus {
+// Brand (_includes/np-brand.html): colour bar and copyright as one block, in the
+// page top line and the mobile top bar. Spacing is fixed here so page styles
+// (line-height, link colours) cannot change it.
+a.np-brand,
+a.np-brand:hover,
+a.np-brand:focus {
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
@@ -551,11 +476,11 @@
   line-height: 1;
 }
 
-.newspaper .np-brand .np-colorbar {
+a.np-brand .np-colorbar {
   margin: 0;
 }
 
-.newspaper .np-brand .np-copyright {
+a.np-brand .np-copyright {
   display: block;
   margin: 0;
   font-family: var(--np-text);
@@ -612,6 +537,14 @@
   letter-spacing: normal;
 }
 
+// Phones: the mobile top bar (_sass/_mobile-nav.scss) carries the brand and the theme
+// toggle, so the page top line goes. Kept here, after .np-topline, so it wins.
+@media screen and (max-width: 47.99em) {
+  .np-topline {
+    display: none;
+  }
+}
+
 @media screen and (max-width: 47.99em) {
   .np-to-top {
     bottom: 18px;
@@ -635,9 +568,8 @@
 
 .np-grid {
   column-count: 3;
-  column-gap: 40px;
-  column-rule: 1px solid var(--np-hair);
-  margin-top: 16px;
+  column-gap: var(--sp-6);   // 24px between card columns, as on the front page
+  margin-top: var(--sp-4);
 }
 
 .np-grid .np-brief {
@@ -672,58 +604,67 @@
   }
 }
 
-@media screen and (max-width: 52em) {
+// Tablets (up to 64em): one post column beside the sidebar. The two post columns
+// merge (display: contents) and the cards follow their reading position, so they
+// read in date order; the sidebar spans the card rows.
+@media screen and (max-width: 64em) {
   .np-frontpage {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) var(--np-side-box);
   }
 
-  .np-load-more {
-    grid-column: 1 / -1;
-    order: 9999;
-    padding: var(--sp-2) 0 0;
-  }
-
-  // Everything in the sidebar is hidden on phones (the mobile menu has search and
-  // the section links), so the column itself goes too.
-  .np-aside {
-    display: none;
-  }
-
-  .np-col,
-  .np-col:first-child,
-  .np-col:last-child {
-    padding-left: 0;
-    padding-right: 0;
-    min-width: 0;
-    overflow-wrap: break-word;
-  }
-
-  // Phones: smaller card padding, pulled into the page gutter so the text lines
-  // up with the page edge.
-  .np-brief {
-    margin-left: -16px;
-    margin-right: -16px;
-    padding: 16px 16px 20px;
-  }
-
-  // One column: the two post columns merge and the cards follow their reading
-  // position (zig-zag on desktop, date order here).
   .np-frontpage [data-load-more-column] {
     display: contents;
   }
 
   .np-frontpage .np-brief {
+    grid-column: 1;
     order: var(--np-order, 0);
+  }
+
+  .np-aside {
+    grid-column: 2;
+    grid-row: 1 / span 40;
+  }
+
+  .np-load-more {
+    grid-column: 1;
+    order: 9999;
+  }
+
+  .np-grid {
+    column-count: 2;
+  }
+}
+
+// Phones (below 48em, the Pure grid's md breakpoint): one column. Search and the
+// sections move to the mobile top bar and menu (_includes/mobile-nav.html).
+@media screen and (max-width: 47.99em) {
+  .np-frontpage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .np-aside {
+    display: none;
+  }
+
+  .np-load-more {
+    padding: var(--sp-2) 0 0;
+  }
+
+  .np-col {
+    overflow-wrap: break-word;
+  }
+
+  // Smaller card padding, pulled into the page gutter so the text lines up with
+  // the page edge.
+  .np-brief {
+    margin-left: -16px;
+    margin-right: -16px;
+    padding: var(--sp-4) var(--sp-4) var(--sp-6);
   }
 
   .np-grid {
     column-count: 1;
-  }
-}
-
-@media screen and (min-width: 52.01em) and (max-width: 64em) {
-  .np-grid {
-    column-count: 2;
   }
 }
 
@@ -757,11 +698,7 @@
   padding: 0;
 }
 
-.np-article-kicker {
-  margin-bottom: var(--sp-2);
-}
-
-.np-article .np-article-head.post-title {
+.newspaper .np-article-head.post-title {
   font-family: var(--np-display);
   font-weight: var(--np-display-heavy);
   font-size: var(--fs-title);
@@ -1003,18 +940,18 @@
   --np-measure: 1000px;
 }
 
+// Pages keep their reading width but start at the page edge, under the brand, like posts.
 .np-page .np-page-entry {
   max-width: 760px;
-  margin: 24px auto 0;
+  margin: var(--sp-6) 0 0;
 }
 
 .np-list .np-list-head,
 .np-list .np-article-body,
 .np-list .np-list-grid,
-.np-list .np-list-section,
 .np-index-body {
   max-width: var(--np-measure);
-  margin-left: auto;
+  margin-left: 0;
   margin-right: auto;
 }
 
@@ -1023,25 +960,15 @@
   margin-top: 24px;
 }
 
-.np-list-section {
-  margin-bottom: 12px !important;
-}
-
-.np-list .np-list-section {
-  margin-top: 26px;
-}
-
 .np-list .np-list-grid {
-  margin-top: 16px;
+  margin-top: var(--sp-4);
   column-count: 2;
-  column-gap: 40px;
-  column-rule: 1px solid var(--np-hair);
+  column-gap: var(--sp-6);
 }
 
 @media screen and (max-width: 48em) {
   .np-list .np-list-grid {
     column-count: 1;
-    column-rule: 0;
   }
 }
 
@@ -1064,7 +991,9 @@
   margin: 0 0 var(--sp-6);
 }
 
-.np-subject-head {
+// Group headings on list pages: tag groups, and the sections of Archive and Dates.
+.np-subject-head,
+.np-section-title {
   font-family: var(--np-display) !important;
   font-weight: var(--np-display-bold);
   font-size: var(--fs-h3);
@@ -1103,13 +1032,8 @@
 
 .np-subject-list li {
   padding: 6px 0;
-  border-bottom: 1px dotted var(--np-hair);
   font-size: var(--fs-ui);
   line-height: var(--lh-ui);
-}
-
-.np-subject-list li:last-child {
-  border-bottom: 0;
 }
 
 .np-subject-list a {
@@ -1135,7 +1059,8 @@
 .np-ledger-list li {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  justify-content: space-between;
+  gap: var(--sp-4);
   padding: 6px 0;
 }
 
@@ -1154,14 +1079,6 @@
   text-decoration: none !important;
 }
 
-.np-lg-dots {
-  flex: 1 1 auto;
-  align-self: flex-end;
-  margin-bottom: 5px;
-  border-bottom: 2px dotted var(--np-hair);
-  min-width: 16px;
-}
-
 .np-lg-meta {
   flex: 0 0 auto;
   font-family: var(--np-text);
@@ -1169,10 +1086,6 @@
   letter-spacing: normal;
   color: var(--np-soft);
   white-space: nowrap;
-}
-
-.np-index-divider {
-  margin-top: 8px;
 }
 
 .np-page .np-article-body p,

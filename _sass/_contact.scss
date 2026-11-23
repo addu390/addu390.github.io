@@ -33,7 +33,7 @@
   border: 1px solid var(--np-line);
   font-family: var(--np-display);
   font-weight: var(--np-display-bold);
-  font-size: 1.05em;
+  font-size: var(--fs-copy);
   color: var(--np-ink);
   transition: background .15s ease, color .15s ease, border-color .15s ease;
   border-radius: var(--np-radius);
@@ -60,7 +60,7 @@
 }
 
 .ct-handle {
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--np-mono);
   font-size: var(--fs-ui);
   color: var(--np-ink);
   word-break: break-all;

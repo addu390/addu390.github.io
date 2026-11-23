@@ -35,11 +35,6 @@
   --np-pc-empty: #111111;
   --np-pc-empty-line: #262626;
   --np-pc-cell-line: #0a0a0a;
-  --np-cell0: #1f1f1f;
-  --np-cell1: #454545;
-  --np-cell2: #7d7d7d;
-  --np-cell3: #a1a1a1;
-  --np-cell4: #ededed;
 }
 
 :root {
@@ -83,11 +78,6 @@
   --np-pc-empty: #ffffff;   // population cartogram: empty cell, its outline, filled cell outline
   --np-pc-empty-line: #e2ddd4;
   --np-pc-cell-line: #1a1a1a;
-  --np-cell0: #ebebeb;      // About page activity heatmap, empty to busiest
-  --np-cell1: #c9c9c9;
-  --np-cell2: #8f8f8f;
-  --np-cell3: #4d4d4d;
-  --np-cell4: #161616;
   --np-img-bg: #ffffff;     // behind post images and image containers (sliders)
   --np-photo-bg: #ffffff;   // behind photos and light-palette diagrams, in both themes
 

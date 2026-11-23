@@ -1,7 +1,6 @@
 ---
 layout: page
 title: "Sponsor"
-kicker: Patronage
 permalink: /sponsor/
 ---
 
@@ -14,5 +13,4 @@ permalink: /sponsor/
 <li><p>PayPal: <a class="underline" href="https://www.paypal.com/donate/?business=HSWZFJVXYL6R2&no_recurring=0&currency_code=CAD" target="_blank">@paypal.com/donate/?business=HSWZFJVXYL6R2</a></p></li>
 </ul>
 </div>
-<br/><br/>
 </div>

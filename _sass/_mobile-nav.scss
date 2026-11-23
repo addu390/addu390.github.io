@@ -1,3 +1,8 @@
+// Phones (below 48em, the Pure grid's md breakpoint): the page top line becomes a
+// sticky top bar (_includes/mobile-nav.html) with the brand on the left and the theme
+// toggle, search and menu on the right. Search and the menu reuse the sidebar's
+// components: the search field and result rows, the sections and Almanac panels.
+
 .mobile-topbar,
 .mobile-search-panel,
 .mobile-nav,
@@ -13,38 +18,57 @@
     position: sticky;
     top: 0;
     z-index: 997;
-    padding: 4px 9px;
+    height: 56px;
+    padding: 0 var(--sp-2) 0 18px;   // brand lines up with the page text (18px gutter)
     background: var(--np-paper);
     border-bottom: 1px solid var(--np-line);
   }
 
-  .mobile-nav-toggle,
-  .mobile-search-toggle {
+  .mobile-actions {
+    display: flex;
+    align-items: center;
+  }
+
+  // Icon buttons: 40px touch targets around 20px icons.
+  .mobile-actions .np-theme-toggle,
+  .mobile-search-toggle,
+  .mobile-nav-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 40px;
-    min-height: 40px;
-    padding: 8px;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
     background: transparent;
     border: 0;
+    border-radius: var(--np-radius);
     color: var(--np-ink);
     cursor: pointer;
+    transition: background 0.15s ease;
   }
 
-  // Top bar icons are 20px; same outline set as everywhere else.
-  .mobile-icon {
+  .mobile-actions .np-theme-toggle:hover,
+  .mobile-search-toggle:hover,
+  .mobile-nav-toggle:hover {
+    background: var(--np-accent-tint);
+  }
+
+  .mobile-icon,
+  .mobile-actions .np-theme-icon {
     width: 20px;
     height: 20px;
   }
 
+  // Menu icon: three 1.5px lines, the stroke of the other icons at 20px.
   .mobile-nav-bars,
   .mobile-nav-bars::before,
   .mobile-nav-bars::after {
     display: block;
-    width: 22px;
-    height: 2px;
-    background: var(--np-ink);
+    width: 18px;
+    height: 1.5px;
+    border-radius: 1px;
+    background: currentColor;
   }
 
   .mobile-nav-bars {
@@ -59,42 +83,41 @@
   }
 
   .mobile-nav-bars::before {
-    top: -7px;
+    top: -6px;
   }
 
   .mobile-nav-bars::after {
-    top: 7px;
+    top: 6px;
   }
 
-  .mobile-actions {
-    display: flex;
-    align-items: center;
+  // Open: the three lines become a close (x) icon.
+  .mobile-nav-bars,
+  .mobile-nav-bars::before,
+  .mobile-nav-bars::after {
+    transition: transform 0.2s ease, top 0.2s ease, background-color 0.2s ease;
   }
 
-  .mobile-actions .np-theme-toggle {
-    min-width: 40px;
-    min-height: 40px;
-    margin: 0;
-    padding: 8px;
-    color: var(--np-ink);
+  .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-bars {
+    background-color: transparent;
   }
 
-  .mobile-actions .np-theme-icon {
-    width: 20px;
-    height: 20px;        // stroke stays 2.25, scaled like the 20px search icon beside it
+  .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-bars::before {
+    top: 0;
+    transform: rotate(45deg);
   }
 
-  // The mobile top bar has its own toggle.
-  .np-topline .np-theme-toggle {
-    display: none;
+  .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-bars::after {
+    top: 0;
+    transform: rotate(-45deg);
   }
 
+  // Search: the sidebar search field and result panel, under the top bar.
   .mobile-search-panel {
     display: block;
     position: sticky;
-    top: 48px;
+    top: 56px;
     z-index: 996;
-    padding: 10px 18px;
+    padding: var(--sp-3) 18px;
     background: var(--np-paper);
     border-bottom: 1px solid var(--np-line);
   }
@@ -103,100 +126,26 @@
     display: none;
   }
 
-  .mobile-search-field {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    box-sizing: border-box;
-    height: 32px;
-    border: 1px solid var(--np-line);
-    background: var(--np-paper);
-    padding: 0 12px;
-    border-radius: var(--np-radius-pill);
-  }
-
-  .mobile-search-icon {
-    color: var(--np-soft);
-  }
-
+  // 16px keeps iOS Safari from zooming into the field.
   #search-input-mobile {
-    width: 100%;
-    border: 0;
-    background: transparent;
-    outline: none;
-    font-family: var(--np-text);
-    font-size: var(--fs-copy);   // 16px keeps iOS from zooming the field
-    color: var(--np-ink);
+    font-size: var(--fs-copy);
   }
 
-  #search-input-mobile::placeholder {
-    color: var(--np-soft);
-  }
-
-  .mobile-search-results {
-    list-style: none;
-    margin: var(--sp-2) 0 0 0;
-    padding: 0;
-    max-height: 50vh;
+  .mobile-search-panel .np-results {
+    max-height: 60vh;
     overflow-y: auto;
   }
 
-  .mobile-search-results .search_res {
-    list-style: none;
-  }
-
-  // Same row as the menu items: 44px touch target.
-  .mobile-search-results .search_res a {
-    display: flex;
-    flex-direction: column;
-    padding: 10px 12px;
-    border-radius: var(--np-radius);
-    text-decoration: none;
-    transition: background 0.15s ease;
-  }
-
-  .mobile-search-results .search_res a:hover {
-    background: var(--np-accent-tint);
-  }
-
-  .mobile-search-results .search-res-title {
-    font-family: var(--np-text);
-    font-weight: 400;
-    font-size: var(--fs-copy);
-    line-height: var(--lh-copy);
-    color: var(--np-ink);
-    margin: 0;
-  }
-
-  .mobile-search-results .search_res a:hover .search-res-title {
-    color: var(--np-accent);
-  }
-
-  .mobile-search-results .search-res-date {
-    font-family: var(--np-text);
-    font-size: var(--fs-ui);
-    line-height: var(--lh-ui);
-    letter-spacing: normal;
-    color: var(--np-soft);
-  }
-
-  .mobile-search-results .search_res > p {
-    margin: 0;
-    padding: 10px 12px;
-    font-family: var(--np-text);
-    font-size: var(--fs-copy);
-    line-height: var(--lh-copy);
-    color: var(--np-soft);
-  }
-
+  // Menu: a panel sliding in from the right, below the top bar (so the menu button
+  // stays reachable to close it), with the sidebar's sections and Almanac.
   .mobile-nav-overlay {
     display: block;
     position: fixed;
-    inset: 0;
+    inset: 56px 0 0;
+    z-index: 998;
     background: var(--np-overlay);
     opacity: 0;
     transition: opacity 0.25s ease;
-    z-index: 998;
   }
 
   .mobile-nav-overlay.open {
@@ -208,121 +157,37 @@
   }
 
   .mobile-nav {
-    display: flex;
-    flex-direction: column;
+    display: block;
     position: fixed;
-    top: 0;
-    left: 0;
+    top: 56px;
+    right: 0;
     bottom: 0;
-    width: 82%;
-    max-width: 320px;
     z-index: 999;
-    background: var(--np-paper);
-    color: var(--np-ink);
-    border-right: 1px solid var(--np-line);
-    transform: translateX(-100%);
-    transition: transform 0.25s ease;
+    width: min(var(--np-side-box) + 2 * var(--sp-4), 88%);
+    padding: var(--sp-4);
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    padding-bottom: 1em;
+    background: var(--np-paper);
+    border-left: 1px solid var(--np-line);
+    transform: translateX(100%);
+    transition: transform 0.25s ease;
   }
 
   .mobile-nav.open {
     transform: translateX(0);
   }
 
-  .mobile-nav-masthead {
-    text-align: center;
-    padding: 1.5em 1em 1em;
-    border-bottom: 1px solid var(--np-line);
-  }
-
-  .mobile-nav-name {
-    display: block;
-    font-family: var(--np-display);
-    font-weight: var(--np-display-heavy);
-    font-size: 2em;
-    letter-spacing: 0.02em;
-    color: var(--np-ink);
-    text-decoration: none;
-    line-height: 1.2;
-  }
-
-  .mobile-nav-colorbar {
-    justify-content: center;
-    margin: 14px 0 0;
-  }
-
-  .mobile-nav-colorbar span {
-    width: 20px;
-    height: 7px;
-  }
-
-  // Menu items are rows (.claude/design-system.md), taller for touch.
-  .mobile-nav-list {
-    margin: 0;
-    padding: 8px;
-    list-style: none;
-  }
-
-  .mobile-nav-list a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 12px;   // 16/24 text + 20px = 44px touch target
-    border-radius: var(--np-radius);
-    color: var(--np-ink);
-    font-family: var(--np-text);
-    font-weight: 400;
-    letter-spacing: normal;
-    font-size: var(--fs-copy);
-    line-height: var(--lh-copy);
-    text-decoration: none;
-    transition: background 0.15s ease;
-  }
-
-  .mobile-nav-list a::after {
-    transform: rotate(-90deg);
-    color: var(--np-soft);
-  }
-
-  .mobile-nav-list a:hover,
-  .mobile-nav-list a:focus {
-    background: var(--np-accent-tint);
-    color: var(--np-ink);
-    text-decoration: none;
-  }
-
-  .mobile-nav-footer {
-    margin-top: auto;
-    padding-top: 1.4em;
-    text-align: center;
-  }
-
-  .mobile-nav-footer .social-icons a {
-    margin: 0 8px;
-  }
-
-  .mobile-nav-footer .svg-icon {
-    width: 20px;
-    filter: none !important;
-    opacity: 0.7;
-  }
-
-  .mobile-nav-footer .figure-header {
-    color: var(--np-soft);
-    font-family: var(--np-text);
-    font-size: var(--fs-ui);
-  }
-
-  .mobile-nav-footer .figure-header a {
-    color: var(--np-ink);
-    text-decoration: underline;
-  }
-
   body.mobile-nav-open {
     overflow: hidden;
   }
+}
 
-  
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav,
+  .mobile-nav-overlay,
+  .mobile-nav-bars,
+  .mobile-nav-bars::before,
+  .mobile-nav-bars::after {
+    transition: none;
+  }
 }

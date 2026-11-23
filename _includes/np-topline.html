@@ -1,15 +1,4 @@
 <div class="np-topline">
-    <a class="np-brand" href="/" title="Front page">
-        <span class="np-colorbar" aria-hidden="true">
-            <span class="np-cb-c"></span>
-            <span class="np-cb-m"></span>
-            <span class="np-cb-y"></span>
-            <span class="np-cb-k"></span>
-            <span class="np-cb-r"></span>
-            <span class="np-cb-g"></span>
-            <span class="np-cb-b"></span>
-        </span>
-        <span class="np-copyright">PyBlog &copy; 2016 &ndash; {{ site.time | date: "%Y" }}</span>
-    </a>
+    {%- include np-brand.html -%}
     {%- include theme-toggle.html -%}
 </div>

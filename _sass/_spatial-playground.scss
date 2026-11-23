@@ -1,6 +1,6 @@
 .sp-wrap {
   max-width: 1120px;
-  margin: 1.4em auto 0;
+  margin: var(--sp-6) 0 0;   // starts under the brand, like every page
   text-align: left;
 }
 
@@ -25,7 +25,6 @@
 
 .sp-knob input[type="range"] {
   width: 100%;
-  accent-color: var(--np-accent);
 }
 
 .sp-knob .sp-val {
@@ -43,14 +42,10 @@
   margin: 6px 0 14px;
 }
 
-.sp-actions .np-btn {
-  flex: 1;
-}
-
 .sp-readout {
   border-top: 1px solid var(--np-hair);
   padding-top: 12px;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--np-mono);
   font-size: var(--fs-ui);
   color: var(--np-ink);
   min-height: 1.2em;

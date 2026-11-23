@@ -1,6 +1,9 @@
 <div class="np-index-box np-almanac">
-    <a class="np-play-card" href="/lavarand/">
+    {%- comment -%} text_only: no live preview (the mobile menu; the preview runs on the front page only). {%- endcomment -%}
+    <a class="np-play-card{% if include.text_only %} np-play-text{% endif %}" href="/lavarand/">
+        {%- unless include.text_only -%}
         <canvas class="np-play-canvas np-play-canvas-lava" data-preview="lava" aria-hidden="true"></canvas>
+        {%- endunless -%}
         <span class="np-play-cap"><strong>LavaRand Entropy Wall</strong><em>randomness from simulated lava lamps</em></span>
     </a>
     <a class="np-play-card np-play-text" href="/face-projection">

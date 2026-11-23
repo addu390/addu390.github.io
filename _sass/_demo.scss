@@ -22,10 +22,10 @@
 
 .np-demo-title {
   font-family: var(--np-display);
-  font-size: var(--fs-h1);
+  font-size: var(--fs-title);           // the page title, as on every other page
   font-weight: var(--np-display-heavy);
-  line-height: var(--lh-h1);
-  letter-spacing: var(--np-display-tracking);
+  line-height: var(--lh-title);
+  letter-spacing: var(--np-title-tracking);
   color: var(--np-ink);
 }
 
@@ -82,7 +82,7 @@
 }
 
 .np-tabs .np-tab {
-  flex: 1 1 auto;
+  flex: 0 0 auto;   // content width, like every other button group
   text-align: center;
 }
 

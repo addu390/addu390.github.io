@@ -7,9 +7,8 @@ layout: default
     {%- include np-topline.html -%}
 
     <header class="np-list-head">
-        <div class="np-kicker np-article-kicker">Subject</div>
         <h2 class="post-title np-article-head">{{ page.tag | default: page.title | capitalize }}</h2>
-        <p class="np-article-deck">Every dispatch filed under &ldquo;{{ page.tag | default: page.title }}&rdquo; &middot; {{ briefs | size }} {% if briefs.size == 1 %}entry{% else %}entries{% endif %}.</p>
+        <p class="np-article-deck">{{ briefs | size }} {% if briefs.size == 1 %}post{% else %}posts{% endif %} tagged &ldquo;{{ page.tag | default: page.title }}&rdquo;.</p>
     </header>
 
     {%- include np-briefs.html -%}

@@ -1,6 +1,6 @@
 .pc-wrap {
   max-width: 1080px;
-  margin: 1.4em auto 0;
+  margin: var(--sp-6) 0 0;   // starts under the brand, like every page
   text-align: left;
 }
 
@@ -8,51 +8,31 @@
   max-width: 740px;
 }
 
-/* ---- retro window ---- */
+// The board is a panel (.claude/design-system.md): one 1px line, 8px radius, the page
+// colour; a header row with the year and export, then the tool rail and the map.
 .pc-board {
   border: 1px solid var(--np-line);
   background: var(--np-paper);
-  box-shadow: 4px 4px 0 var(--np-hair);
   border-radius: var(--np-radius-box);
+  overflow: hidden;
 }
 
 .pc-titlebar {
   display: flex;
+  flex-wrap: wrap;   // narrow screens: the meta and export controls wrap below
   align-items: center;
-  gap: 10px;
-  background: var(--np-ink);
-  color: var(--np-paper);
-  padding: 7px 10px;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: var(--fs-chart);
-}
-
-.pc-tb-lamps {
-  display: inline-flex;
-  gap: 5px;
-}
-
-.pc-tb-lamps i {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-}
-
-.pc-tb-lamps i:nth-child(1) {
-  background: #ff5f56;
-}
-
-.pc-tb-lamps i:nth-child(2) {
-  background: #ffbd2e;
-}
-
-.pc-tb-lamps i:nth-child(3) {
-  background: #27c93f;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: 1px solid var(--np-line);
+  font-family: var(--np-text);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  color: var(--np-ink);
 }
 
 .pc-tb-title {
+  white-space: nowrap;
   font-weight: var(--np-ui-strong);
-  letter-spacing: 0.02em;
 }
 
 .pc-tb-spacer {
@@ -60,35 +40,19 @@
 }
 
 .pc-tb-meta {
-  opacity: 0.85;
+  color: var(--np-soft);
   white-space: nowrap;
 }
 
+// Export: the shared select and button.
 .pc-tb-export {
   display: inline-flex;
-  gap: 5px;
+  gap: var(--sp-2);
   align-items: center;
 }
 
-.pc-tb-export select,
-.pc-tb-export button {
-  font-family: inherit;
-  font-size: var(--fs-chart);
-  color: var(--np-paper);
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  padding: 3px 7px;
-  cursor: pointer;
-  border-radius: var(--np-radius);
-}
-
-.pc-tb-export button:hover {
-  background: color-mix(in srgb, var(--np-paper) 18%, transparent);
-  border-color: var(--np-paper);
-}
-
-.pc-tb-export select option {
-  color: var(--np-ink);
+.pc-tb-export .black-button {
+  margin: 0;
 }
 
 .pc-body {
@@ -99,11 +63,11 @@
 .pc-toolrail {
   flex: 0 0 138px;
   border-right: 1px solid var(--np-line);
-  background: var(--np-paper-2);
-  padding: 10px;
+  background: var(--np-paper);
+  padding: var(--sp-3);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--sp-2);
 }
 
 .pc-rail-label {
@@ -111,14 +75,13 @@
   font-size: var(--fs-label);
   letter-spacing: var(--np-label-tracking);
   color: var(--np-soft);
-  margin-top: 2px;
   text-transform: uppercase;
 }
 
 .pc-rail-sep {
   height: 1px;
-  background: var(--np-hair);
-  margin: 5px 0;
+  background: var(--np-line);
+  margin: var(--sp-1) 0;
 }
 
 .pc-tool {
@@ -140,8 +103,16 @@
   border-radius: var(--np-radius-pill);
 }
 
+// Tool icons: 16px with the site's 1.5px stroke.
 .pc-tool svg {
   flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
+
+.pc-tool svg [stroke] {
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
 }
 
 .pc-tool:hover {
@@ -160,9 +131,11 @@
 .pc-stepper {
   display: flex;
   align-items: stretch;
+  height: 32px;
   border: 1px solid var(--np-line);
   background: var(--np-paper);
-  border-radius: var(--np-radius);
+  border-radius: var(--np-radius-pill);
+  overflow: hidden;
 }
 
 .pc-stepper button {
@@ -170,7 +143,7 @@
   border: 0;
   background: var(--np-paper);
   color: var(--np-ink);
-  font-size: 1.1em;
+  font-size: var(--fs-copy);
   line-height: 1;
   cursor: pointer;
   transition: background 0.12s ease, color 0.12s ease;
@@ -185,7 +158,7 @@
   flex: 1;
   text-align: center;
   align-self: center;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--np-text);
   font-size: var(--fs-ui);
   font-weight: var(--np-ui-strong);
   color: var(--np-ink);
@@ -196,8 +169,7 @@
   flex: 1 1 auto;
   min-width: 0;
   min-height: 220px;
-  padding: 10px;
-  box-shadow: inset 0 0 0 1px var(--np-hair);
+  padding: var(--sp-3);
 }
 
 #container {
@@ -225,8 +197,8 @@
   color: var(--np-paper);
   font-family: var(--np-text);
   font-size: var(--fs-chart);
-  letter-spacing: 0.02em;
-  padding: 3px 8px;
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--np-radius);
   white-space: nowrap;
   max-width: 220px;
   overflow: hidden;
@@ -254,8 +226,8 @@
 .pc-spinner {
   width: 26px;
   height: 26px;
-  border: 3px solid var(--np-hair);
-  border-top-color: var(--np-accent);
+  border: 2px solid var(--np-line);
+  border-top-color: var(--np-ink);
   border-radius: 50%;
   animation: pc-spin 0.8s linear infinite;
 }
@@ -268,10 +240,10 @@
 .pc-palette {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 9px 12px;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
   border-top: 1px solid var(--np-line);
-  background: var(--np-paper-2);
+  background: var(--np-paper);
 }
 
 .pc-swatch {
@@ -280,16 +252,17 @@
   padding: 0;
   border: 1px solid var(--np-line);
   cursor: pointer;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
   border-radius: var(--np-radius);
 }
 
 .pc-swatch:hover {
-  transform: translateY(-2px);
+  border-color: var(--np-line-strong);
 }
 
+// Selected: a 1px ink ring with a page-colour gap, as the focus ring.
 .pc-swatch.is-active {
-  box-shadow: 0 0 0 2px var(--np-paper-2), 0 0 0 3px var(--np-ink);
+  box-shadow: 0 0 0 2px var(--np-paper), 0 0 0 3px var(--np-ink);
 }
 
 .pc-swatch-custom {
@@ -298,7 +271,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 50% / 10px 10px;
+  background: repeating-conic-gradient(var(--np-line-strong) 0% 25%, var(--np-paper) 0% 50%) 50% / 10px 10px;
 }
 
 .pc-swatch-custom input[type="color"] {
@@ -315,9 +288,10 @@
 /* ---- timeline transport ---- */
 .pc-timeline {
   display: flex;
+  flex-wrap: wrap;   // narrow screens: the step control wraps below
   align-items: center;
-  gap: 14px;
-  padding: 12px;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
   border-top: 1px solid var(--np-line);
 }
 
@@ -330,9 +304,9 @@
   justify-content: center;
   color: var(--np-paper);
   background: var(--np-ink);
-  border: 1px solid var(--np-line);
+  border: 1px solid var(--np-ink);
   cursor: pointer;
-  transition: background 0.12s ease;
+  transition: background 0.15s ease, border-color 0.15s ease;
   border-radius: var(--np-radius-pill);
 }
 
@@ -342,36 +316,14 @@
   border-color: var(--np-soft);
 }
 
+// The year slider is the shared range component (_components.scss).
 .pc-timeline input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
   flex: 1 1 auto;
-  height: 6px;
-  background: var(--np-hair);
-  cursor: pointer;
-}
-
-.pc-timeline input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 16px;
-  height: 16px;
-  background: var(--np-accent);
-  border: 1px solid var(--np-ink);
-  cursor: pointer;
-}
-
-.pc-timeline input[type="range"]::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 0;
-  background: var(--np-accent);
-  border: 1px solid var(--np-ink);
-  cursor: pointer;
 }
 
 .pc-year {
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--np-text);
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-h3);
   font-weight: var(--np-ui-strong);
   color: var(--np-ink);

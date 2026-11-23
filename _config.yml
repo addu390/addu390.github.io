@@ -52,12 +52,6 @@ defaults:
     values:
       layout: post
       content-type: notes
-  - scope:
-      path: ""
-      type: journals
-    values:
-      layout: post
-      content-type: journals
 
 collections:
   pages:
@@ -66,9 +60,6 @@ collections:
   notes:
     output: true
     permalink: /notes/:title
-  journals:
-    output: true
-    permalink: /journals/:title
 
 jekyll-archives:
   enabled: [tags]

@@ -53,7 +53,6 @@
 .np-btn:focus-visible,
 .np-tab:focus-visible,
 .np-to-top:focus-visible,
-.ab-links a:focus-visible,
 .pc-tool:focus-visible,
 .pc-play:focus-visible {
   outline: none;
@@ -180,15 +179,6 @@ table {
   border-collapse: collapse;
 }
 
-.twemoji {
-  width: 20px;
-  vertical-align: bottom;
-}
-
-.figure-header .twemoji {
-  width: 16px;
-}
-
 .content h2,
 .content h3,
 .content summary {
@@ -197,11 +187,6 @@ table {
 
 summary {
   cursor: pointer;
-}
-
-.all-posts {
-  margin: 0 2em 0 2em;
-  font-size: 17px;
 }
 
 .all-posts a {
@@ -341,7 +326,6 @@ select.np-field:focus-visible,
 
 // Chevrons drawn by CSS (navigation rows, collapsibles) use the same icon.
 .np-index-box li a::after,
-.mobile-nav-list a::after,
 .np-article-body summary.h3::after,
 .np-article-body summary.h4::after,
 .np-article-body details.code-container > summary.p::after,
@@ -354,4 +338,58 @@ select.np-field:focus-visible,
   -webkit-mask: var(--np-icon-chevron) center / contain no-repeat;
   mask: var(--np-icon-chevron) center / contain no-repeat;
   transition: transform 0.2s ease;
+}
+
+// Range slider: a 4px rounded track in the line colour and a 16px round ink thumb,
+// the same in every browser. Used by the demo controls (cartogram year, playground knobs).
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--np-radius-pill);
+  background: var(--np-line);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: var(--np-radius-pill);
+  background: var(--np-line);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--np-ink);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--np-ink);
+}
+
+input[type="range"]:focus-visible {
+  outline: none;
+}
+
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: var(--np-focus-ring);
+}
+
+input[type="range"]:focus-visible::-moz-range-thumb {
+  box-shadow: var(--np-focus-ring);
 }
