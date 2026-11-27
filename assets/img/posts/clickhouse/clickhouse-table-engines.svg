@@ -17,28 +17,28 @@
 
 <rect x="40" y="110" width="200" height="120" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
 <text x="140" y="134" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">MergeTree</text>
-<text x="140" y="162" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">sorted parts,</text>
-<text x="140" y="182" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">merged in the</text>
-<text x="140" y="202" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">background</text>
+<text x="140" y="162" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">sorted parts,</text>
+<text x="140" y="182" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">merged in the</text>
+<text x="140" y="202" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">background</text>
 
 <rect x="280" y="110" width="200" height="120" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
 <text x="380" y="134" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">Log</text>
-<text x="380" y="162" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">append-only files</text>
-<text x="380" y="182" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">on disk,</text>
-<text x="380" y="202" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">no indexes</text>
+<text x="380" y="162" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">append-only files</text>
+<text x="380" y="182" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">on disk,</text>
+<text x="380" y="202" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">no indexes</text>
 
 <rect x="520" y="110" width="200" height="120" fill="#ffffff" stroke="#000000" pointer-events="all"/>
 <text x="620" y="134" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">Integration</text>
-<text x="620" y="162" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">data in an external</text>
-<text x="620" y="182" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">system or storage</text>
-<text x="620" y="202" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">engine: S3, Kafka,</text>
-<text x="620" y="222" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">RocksDB</text>
+<text x="620" y="162" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">data in an external</text>
+<text x="620" y="182" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">system or storage</text>
+<text x="620" y="202" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">engine: S3, Kafka,</text>
+<text x="620" y="222" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">RocksDB</text>
 
 <rect x="760" y="110" width="200" height="120" fill="#ffffff" stroke="#000000" pointer-events="all"/>
 <text x="860" y="134" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">Special</text>
-<text x="860" y="162" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">depends on the</text>
-<text x="860" y="182" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">engine, such as</text>
-<text x="860" y="202" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">RAM, files or</text>
-<text x="860" y="222" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">Keeper</text>
+<text x="860" y="162" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">depends on the</text>
+<text x="860" y="182" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">engine, such as</text>
+<text x="860" y="202" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">RAM, files or</text>
+<text x="860" y="222" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">Keeper</text>
 
 </g></svg>

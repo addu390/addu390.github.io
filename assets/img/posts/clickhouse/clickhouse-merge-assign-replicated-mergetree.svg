@@ -28,6 +28,6 @@
 <path d="M 500 190 L 780 190" fill="none" stroke="#000000" stroke-miterlimit="10"/>
 <path d="M 780 190 L 780.0 214.75" fill="none" stroke="#000000" stroke-miterlimit="10"/>
 <path d="M 780 220 L 776.5 213 L 780 214.75 L 783.5 213 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
-<text x="500" y="322" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">Any replica can select merges. A versioned write to the log lets only one entry in.</text>
+<text x="500" y="322" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">Any replica can select merges. Keeper accepts an entry only if no other merge, mutation or partition operation came first.</text>
 
 </g></svg>

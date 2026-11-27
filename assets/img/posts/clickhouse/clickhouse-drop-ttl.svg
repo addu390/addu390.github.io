@@ -7,7 +7,7 @@
 <rect x="36" y="96" width="428" height="34" fill="#f8cecc" stroke="#000000" pointer-events="all"/>
 <text x="250.0" y="117.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">every part of 202501 -&gt; Outdated</text>
 <text x="36" y="160" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">no rows are read or rewritten</text>
-<text x="36" y="178" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">files deleted later by cleanup</text>
+<text x="36" y="178" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">files deleted when no query reads them</text>
 <rect x="520" y="50" width="460" height="196" fill="#eaf3e9" stroke="#000000" pointer-events="all"/>
 <text x="534" y="72" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">TTL ts + INTERVAL 1 YEAR DELETE</text>
 <rect x="536" y="96" width="428" height="34" fill="#f8cecc" stroke="#000000" pointer-events="all"/>

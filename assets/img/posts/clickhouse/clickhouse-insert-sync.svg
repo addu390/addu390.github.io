@@ -3,11 +3,11 @@
 
 <text x="500" y="28" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">Sync insert, native protocol</text>
 <rect x="60" y="48" width="160" height="36" fill="#dae8fc" stroke="#000000" pointer-events="all"/>
-<text x="140.0" y="70.55" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">client</text>
+<text x="140.0" y="70.55" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">client</text>
 <rect x="420" y="48" width="160" height="36" fill="#ffffff" stroke="#000000" pointer-events="all"/>
-<text x="500.0" y="70.55" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">server</text>
+<text x="500.0" y="70.55" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">server</text>
 <rect x="780" y="48" width="160" height="36" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
-<text x="860.0" y="70.55" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">events</text>
+<text x="860.0" y="70.55" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">events</text>
 <path d="M 140 84 L 140 350" fill="none" stroke="#000000" stroke-miterlimit="10"/>
 <path d="M 500 84 L 500 350" fill="none" stroke="#000000" stroke-miterlimit="10"/>
 <path d="M 860 84 L 860 350" fill="none" stroke="#000000" stroke-miterlimit="10"/>
@@ -20,7 +20,7 @@
 <path d="M 140 226 L 494.75 226.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
 <path d="M 500 226 L 493 229.5 L 494.75 226 L 493 222.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
 <text x="320.0" y="218" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">3 rows as Native blocks</text>
-<text x="512" y="252" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">4 squash blocks up to</text>
+<text x="512" y="252" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">4 join blocks until</text>
 <text x="512" y="270" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">1,048,449 rows or ~256 MiB</text>
 <path d="M 500 300 L 854.75 300.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
 <path d="M 860 300 L 853 303.5 L 854.75 300 L 853 296.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>

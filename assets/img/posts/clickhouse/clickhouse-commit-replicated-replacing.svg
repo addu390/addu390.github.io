@@ -19,7 +19,7 @@
 <text x="428" y="108" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">block_numbers/202610/block-0000000000</text>
 <text x="952" y="108" fill="#000000" font-family="monospace" font-size="12px" text-anchor="end">ephemeral</text>
 <rect x="408" y="140" width="564" height="166" fill="none" stroke="#000000" stroke-dasharray="4 4" pointer-events="all"/>
-<text x="420" y="158" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">3 one multi request</text>
+<text x="420" y="158" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">3 one atomic request</text>
 <rect x="416" y="170" width="548" height="28" fill="#dccee3" stroke="#000000" pointer-events="all"/>
 <text x="428" y="188" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">log/log-0000000000</text>
 <text x="952" y="188" fill="#000000" font-family="monospace" font-size="12px" text-anchor="end">GET_PART 202610_0_0_1</text>
@@ -34,6 +34,6 @@
 <text x="360" y="96" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">1 allocate</text>
 <path d="M 320 222 L 402.75 222.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
 <path d="M 408 222 L 401 225.5 L 402.75 222 L 401 218.5 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
-<text x="500" y="346" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">The multi also removes the block-number node. All of its operations apply, or none.</text>
+<text x="500" y="346" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">The request also removes the block-number node. All of its operations apply, or none.</text>
 
 </g></svg>

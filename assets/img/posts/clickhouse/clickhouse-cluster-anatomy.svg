@@ -79,10 +79,10 @@
 <rect x="280" y="345" width="440" height="90" fill="none" stroke="#000000" stroke-dasharray="4 4" pointer-events="all"/>
 <text x="294" y="365" fill="#000000" font-family="monospace" font-size="14px" text-anchor="start">ClickHouse Keeper ensemble (Raft, 9234)</text>
 <rect x="300" y="380" width="120" height="40" fill="#e1d5e7" stroke="#000000" pointer-events="all"/>
-<text x="360" y="405" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">keeper 1</text>
+<text x="360" y="405" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">keeper 1</text>
 <rect x="440" y="380" width="120" height="40" fill="#e1d5e7" stroke="#000000" pointer-events="all"/>
-<text x="500" y="405" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">keeper 2</text>
+<text x="500" y="405" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">keeper 2</text>
 <rect x="580" y="380" width="120" height="40" fill="#e1d5e7" stroke="#000000" pointer-events="all"/>
-<text x="640" y="405" fill="#000000" font-family="monospace" font-size="13px" text-anchor="middle">keeper 3</text>
+<text x="640" y="405" fill="#000000" font-family="monospace" font-size="14px" text-anchor="middle">keeper 3</text>
 
 </g></svg>

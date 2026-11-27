@@ -19,6 +19,6 @@
 <rect x="236" y="350" width="348" height="44" fill="#ffffff" stroke="#000000" pointer-events="all"/>
 <text x="410.0" y="367.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">query: site 7, October</text>
 <text x="410.0" y="385.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">-</text>
-<text x="500" y="450" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">Step 2 / 7 - The server splits the rows by month, sorts them, and writes a temporary part</text>
+<text x="500" y="450" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">Step 2 / 7 - The table engine splits the rows by month, sorts them, and writes a temporary part</text>
 
 </g></svg>

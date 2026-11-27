@@ -15,7 +15,7 @@
 <rect x="220" y="50" width="380" height="360" fill="#ffffff" stroke="#000000" pointer-events="all"/>
 <text x="234" y="72" fill="#000000" font-family="monospace" font-size="14px" text-anchor="start">s2-r1</text>
 <rect x="236" y="84" width="348" height="30" fill="#fff2cc" stroke="#000000" pointer-events="all"/>
-<text x="410.0" y="103.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">async insert buffer: rows, unparsed</text>
+<text x="410.0" y="103.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">async insert buffer: parsed blocks</text>
 <text x="236" y="140" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">parts of 202610</text>
 <rect x="236" y="350" width="348" height="44" fill="#ffffff" stroke="#000000" pointer-events="all"/>
 <text x="410.0" y="367.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">query from s1-r1: shard 2 reads</text>
@@ -25,6 +25,6 @@
 <rect x="640" y="190" width="340" height="220" fill="#ffffff" stroke="#000000" pointer-events="all"/>
 <text x="654" y="212" fill="#000000" font-family="monospace" font-size="14px" text-anchor="start">s2-r2</text>
 <text x="656" y="240" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">parts of 202610</text>
-<text x="500" y="450" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">Step 2 / 9 - The INSERT reaches the async insert buffer of s2-r1, from the background sender</text>
+<text x="500" y="450" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">Step 2 / 9 - The Distributed sender picks s2-r1, and the INSERT reaches its async insert buffer</text>
 
 </g></svg>

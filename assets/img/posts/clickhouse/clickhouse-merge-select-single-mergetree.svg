@@ -17,8 +17,8 @@
 <path d="M 500 160 L 500.0 184.75" fill="none" stroke="#000000" stroke-miterlimit="10"/>
 <path d="M 500 190 L 496.5 183 L 500 184.75 L 503.5 183 Z" fill="#000000" stroke="#000000" stroke-miterlimit="10"/>
 <rect x="230" y="190" width="540" height="110" fill="#ffe6cc" stroke="#000000" pointer-events="all"/>
-<text x="500.0" y="222.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">merge selector: adjacent parts of one partition</text>
-<text x="500.0" y="240.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">each part counts as at least 5 MiB</text>
+<text x="500.0" y="222.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">merge selection task: adjacent parts of one partition</text>
+<text x="500.0" y="240.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">5 MiB is added to each part's size</text>
 <text x="500.0" y="258.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">total &gt;= 5 x the largest part,</text>
 <text x="500.0" y="276.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">lowered toward 2 x as parts age</text>
 <path d="M 770 245 L 794.75 245.0" fill="none" stroke="#000000" stroke-miterlimit="10"/>
@@ -26,6 +26,6 @@
 <rect x="800" y="219" width="180" height="52" fill="#d5e8d4" stroke="#000000" pointer-events="all"/>
 <text x="890.0" y="240.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">202610_1_4_1</text>
 <text x="890.0" y="258.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">merged part</text>
-<text x="500" y="320" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">Every qualifying range is scored, and the lowest score wins.</text>
+<text x="500" y="320" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">Of the qualifying runs, the one that removes the most parts for the least data wins.</text>
 
 </g></svg>

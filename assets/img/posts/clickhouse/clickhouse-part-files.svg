@@ -30,7 +30,7 @@
 <text x="230" y="325" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">size and hash of each file</text>
 <text x="36" y="366" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">+ 5 small metadata files</text>
 <rect x="510" y="46" width="470" height="334" fill="#eaf3e9" stroke="#000000" pointer-events="all"/>
-<text x="524" y="68" fill="#000000" font-family="monospace" font-size="14px" text-anchor="start">Wide: one file per column</text>
+<text x="524" y="68" fill="#000000" font-family="monospace" font-size="14px" text-anchor="start">Wide: separate files for each column</text>
 <rect x="526" y="84" width="210" height="26" fill="#c0ddbe" stroke="#000000" pointer-events="all"/>
 <text x="631.0" y="101.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">ts.bin</text>
 <rect x="748" y="84" width="216" height="26" fill="#c7e1c5" stroke="#000000" pointer-events="all"/>

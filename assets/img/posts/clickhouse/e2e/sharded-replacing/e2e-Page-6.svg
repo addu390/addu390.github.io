@@ -31,9 +31,9 @@
 <rect x="640" y="50" width="340" height="120" fill="#f0eaf3" stroke="#000000" pointer-events="all"/>
 <text x="654" y="72" fill="#000000" font-family="monospace" font-size="14px" text-anchor="start">Keeper</text>
 <rect x="656" y="84" width="308" height="22" fill="#dccee3" stroke="#000000" pointer-events="all"/>
-<text x="810.0" y="98.85" fill="#000000" font-family="monospace" font-size="11px" text-anchor="middle">GET_PART 202610_0_0_1</text>
+<text x="810.0" y="99.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">GET_PART 202610_0_0_1</text>
 <rect x="656" y="110" width="308" height="22" fill="#fff2cc" stroke="#000000" pointer-events="all"/>
-<text x="810.0" y="124.85" fill="#000000" font-family="monospace" font-size="11px" text-anchor="middle">2 more GET_PART entries</text>
+<text x="810.0" y="125.2" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">2 more GET_PART entries</text>
 <rect x="640" y="190" width="340" height="220" fill="#ffffff" stroke="#000000" pointer-events="all"/>
 <text x="654" y="212" fill="#000000" font-family="monospace" font-size="14px" text-anchor="start">s2-r2</text>
 <text x="656" y="240" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">parts of 202610</text>

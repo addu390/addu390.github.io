@@ -24,6 +24,6 @@
 <rect x="640" y="190" width="340" height="220" fill="#ffffff" stroke="#000000" pointer-events="all"/>
 <text x="654" y="212" fill="#000000" font-family="monospace" font-size="14px" text-anchor="start">s1-r2</text>
 <text x="656" y="240" fill="#000000" font-family="monospace" font-size="12px" text-anchor="start">parts of 202610</text>
-<text x="500" y="450" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">Step 2 / 8 - The server splits the rows by month, sorts them, and writes a temporary part</text>
+<text x="500" y="450" fill="#000000" font-family="monospace" font-size="12px" text-anchor="middle">Step 2 / 8 - The table engine splits the rows by month, sorts them, and writes a temporary part</text>
 
 </g></svg>
