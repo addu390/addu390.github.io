@@ -15,7 +15,7 @@ side_panel_first: true
 
 <p>ClickHouse is an open-source, column-oriented database for real-time analytics. Written in C++ and ships as a single binary. Queries run on a vectorized execution engine, and the <code>MergeTree</code> family of table engines is the main storage format.</p>
 
-<p>ClickHouse started in 2009 at Yandex as a filter and aggregation operator for web-scale log data, the click records of the Yandex.Metrica web analytics service. It was open-sourced in 2016.</p>
+<p>ClickHouse started in 2009 at Yandex as a filter and aggregation operator for web-scale log data, the click records of the Yandex.Metrica web analytics service. It was later open-sourced in 2016.</p>
 
 <h3>1. Core Concepts</h3>
 
@@ -23,7 +23,7 @@ side_panel_first: true
 
 <h3>1.1. Overview</h3>
 
-<p>ClickHouse runs on a single server or on a cluster with sharding, replication, or both. Every server runs the same binary, with the same storage format and query engine. A cluster uses the <code>Distributed</code> table engine for sharding, the <code>ReplicatedMergeTree</code> engines for replication, and ClickHouse Keeper for coordination.</p>
+<p>ClickHouse runs on a single server or on a cluster with sharding, replication or both. Every server runs the same binary, with the same storage format and query engine. A cluster uses the <code>Distributed</code> table engine for sharding, the <code>ReplicatedMergeTree</code> engines for replication, and ClickHouse Keeper for coordination.</p>
 
 <div class="np-note">
 <p>ClickHouse Cloud replaces <code>ReplicatedMergeTree</code> with <code>SharedMergeTree</code>, a table engine family built on shared object storage.</p>
@@ -31,17 +31,23 @@ side_panel_first: true
 
 <h3>1.2. Server</h3>
 
-<p>A client sends a query to a protocol handler. The query engine parses, analyzes and plans the query, then executes the plan. It reads and writes data through table engines, including integration engines for external systems such as S3, MySQL and Kafka. An async insert first waits in the async insert queue, which flushes many small inserts as one.</p>
+<p>A client sends a query to a protocol handler, the query engine parses, analyzes and plans the query, then executes the plan. It reads and writes data through table engines, including integration engines for external systems such as S3, MySQL and Kafka. An async insert first waits in the async insert queue, which flushes many small inserts together as one.</p>
 
 <img class="center-image-0 center-image-100" src="./assets/img/posts/clickhouse/clickhouse-server-anatomy.svg">
 
-<p>Work outside queries runs on background pools, separate from query threads. A schedule pool runs short periodic tasks for each table: choosing merges, pulling the replication log, and removing old parts. Longer tasks go to executors, one each for merges and mutations, fetches from other replicas, and moves between disks. A common executor runs the remaining replication work, such as dropping a partition.</p>
+<p>Background work runs on its own threads, apart from queries:</p>
 
-<p>Four components are active only in a cluster. The <code>Distributed</code> sender sends queued inserts of <code>Distributed</code> tables to other shards over native TCP. The interserver endpoint on port <code>9009</code> serves part files to other replicas. The Keeper client holds the session with Keeper, and the DDL worker runs <code>ON CLUSTER</code> statements queued in Keeper.</p>
+<ul>
+<li><p>A schedule pool runs small periodic jobs for each table: picking parts to merge, picking up new entries from the replication log, and deleting old parts.</p></li>
+<li><p>Executors run the heavier work, merges and mutations, fetches of parts from other replicas, and moves between disks.</p></li>
+<li><p>A common executor runs the rest of the replication work, such as dropping a partition.</p></li>
+</ul>
+
+<p>On a cluster, rows for other shards go out through the <code>Distributed</code> sender, which delivers them over native TCP. Replicas copy new parts from each other through the interserver endpoint on port <code>9009</code>. Replication and <code>ON CLUSTER</code> statements go through Keeper: the Keeper client holds each server's session with Keeper, and the DDL worker runs the <code>ON CLUSTER</code> statements from the queue in Keeper.</p>
 
 <h3>1.3. Table Engines</h3>
 
-<p>Every table has a table engine. The engine decides how and where the table's data is stored, which queries the table supports, and whether it is replicated.</p>
+<p>Every table has a table engine that decides how and where the data is stored, which queries the table supports, and whether it is replicated.</p>
 
 <img class="center-image-0 center-image-100" src="./assets/img/posts/clickhouse/clickhouse-table-engines.svg">
 
@@ -91,11 +97,11 @@ side_panel_first: true
 
 <h3>1.4. Parts and Partitions</h3>
 
-<p>A <code>MergeTree</code> table stores its rows in parts. A part is a directory holding some of the table's rows, sorted by the table's sorting key, which is set by its <code>ORDER BY</code> clause. Parts are never modified once written: inserts and background merges write new parts, and the parts a merge combines are removed afterwards, the design is based on the log-structured merge tree (LSM tree).</p>
+<p>A <code>MergeTree</code> table stores its rows in parts. A part is a directory holding some of the table's rows, sorted by the table's sorting key, which is set by <code>ORDER BY</code> clause. Parts are never modified once written: inserts and background merges write new parts, and the parts a merge combines are removed afterwards, the design itself is based on the log-structured merge tree (LSM tree).</p>
 
 <img class="center-image-0 center-image-100" src="./assets/img/posts/clickhouse/clickhouse-lsm.svg">
 
-<p><code>MergeTree</code> has no memtable and no write-ahead log. Rows reach disk only as parts, written by the insert itself or by a flush of the async insert queue.</p>
+<p><code>MergeTree</code> has no <code>memtable</code> and no <code>write-ahead-log</code> (unlike LSM). Rows reach disk only as parts, written by the insert itself or by a flush of the async insert queue.</p>
 
 <p>A partition is the set of parts with the same value of the partition key, an expression set by the table's <code>PARTITION BY</code> clause. A part never holds rows of two partitions, and a merge combines parts of a single partition only. Partitions have no directory of their own: part directories sit side by side in the table's directory, and each part's name starts with its partition ID.</p>
 
@@ -208,7 +214,7 @@ ORDER BY (site_id, ts);
 <p data-when="deployment=single">On a single server, <code>events</code> is a local table and Keeper is not used. The server reloads its definition from disk at startup.</p>
 
 <div data-when="deployment=replicated|sharded" hidden>
-<p><code>ON CLUSTER</code> queues the statement in Keeper. The DDL worker of every server runs it and fills in <code>{shard}</code> and <code>{replica}</code> from the server's own configuration, which creates its local <code>events</code> and adds it to its shard's replicas in Keeper. Replicas of a shard share one replication log and copy each other's parts. All servers need and use the same definition of the <code>main</code> cluster.</p>
+<p><code>ON CLUSTER</code> queues the statement in Keeper. The DDL worker of every server runs it and fills in <code>{shard}</code> and <code>{replica}</code> from the server's own configuration, which creates its local <code>events</code> and adds it to its shard's replicas in Keeper. Replicas of a shard share one replication-log and copy each other's parts. All servers need and use the same definition of the <code>main</code> cluster.</p>
 
 <pre><code>CREATE TABLE events ON CLUSTER main
 (
@@ -221,7 +227,7 @@ ORDER BY (site_id, ts);
 </div>
 
 <div data-when="deployment=sharded" hidden>
-<p>Note, each shard has its own replication log, so shards never exchange parts. Inserts and queries go through <code>events_distributed</code>, a <code>Distributed</code> table that stores no rows and forwards both to the local <code>events</code> of each shard. It sends each row to the shard chosen by <code>site_id</code>. With <code>internal_replication</code> set in the cluster definition, as in <code>main</code>, the row goes to one replica and replication copies it to the other. Otherwise <code>events_distributed</code> writes it to every replica.</p>
+<p>Note, each shard has its own replication log, so shards never exchange parts. Inserts and queries go through <code>events_distributed</code>, a <code>Distributed</code> table that stores no rows and forwards both to the local <code>events</code> table of each shard. It sends each row to the shard chosen by <code>site_id</code>. With <code>internal_replication</code> set in the cluster definition, as in <code>main</code>, the row goes to one replica and replication copies it to the other. Otherwise <code>events_distributed</code> writes it to every replica.</p>
 
 <pre><code>CREATE TABLE events_distributed ON CLUSTER main AS events
 ENGINE = Distributed(main, default, events, site_id);
@@ -256,7 +262,7 @@ ENGINE = Distributed(main, default, events, site_id);
 
 <ul>
 <li><p>The client sends the <code>INSERT</code> with its rows. The protocol handler does not parse text rows yet. It adds them to the async insert queue, in a buffer shared by every insert with the same query text, user, roles and settings.</p></li>
-<li><p>The buffer is flushed when it holds 10 MiB of data or 450 inserts, or when a timeout of 50 to 200 milliseconds runs out. The timeout grows while each insert arrives within 50 milliseconds of the previous one, so a table with frequent inserts collects more rows per flush.</p></li>
+<li><p>The buffer is flushed when it holds 10 MiB of data or 450 inserts (by default), or when a timeout of 50 to 200 milliseconds runs out. The timeout grows while each insert arrives within 50 milliseconds of the previous one, so a table with frequent inserts collects more rows per flush.</p></li>
 <li><p>On flush, a thread of the async insert queue parses all the buffered rows into one block and writes it.</p></li>
 <li><p>By default, each client is acknowledged only after the flush has written its rows.</p></li>
 </ul>
@@ -312,7 +318,7 @@ min_insert_block_size_bytes
 <p>In a sharded cluster, each row belongs on one shard, and the server that receives the insert is a replica of only one shard. <code>events_distributed</code> routes the rows:</p>
 
 <ul>
-<li><p>It computes the sharding key, <code>site_id</code>, for each row and maps it to a shard. Each shard owns as many slots as its weight, and a row goes to the slot of its key modulo the total. With two shards of weight one, the total is 2: site 42 goes to slot 42 % 2 = 0, which is shard 1, and site 7 to slot 7 % 2 = 1, which is shard 2.</p></li>
+<li><p>It computes the sharding key, <code>site_id</code>, for each row and maps it to a shard. Each shard owns as many slots as its weight, and a row goes to the slot of its key modulo the total. With two shards of weight one, the total is 2: site 42 goes to slot <code>42 % 2 = 0</code>, which is shard 1, and site 7 to slot <code>7 % 2 = 1</code>, which is shard 2.</p></li>
 <li><p>By default, rows for the local shard, shard 1 on <code>s1-r1</code>, go straight into the local <code>events</code>.</p></li>
 <li><p>Rows for other shard(s) are written to a file on local disk, in a directory for the destination shard, and the insert completes.</p></li>
 <li><p>The <code>Distributed</code> sender reads each file, sends it to one replica of its shard as an insert into <code>events</code>, and deletes the file. After a failure it retries with growing delays.</p></li>
@@ -376,13 +382,13 @@ throw_on_max_partitions_per_insert_block
 
 <p><code>checksums.txt</code> is written last and records the size and hash of every data, mark and index file, which is how ClickHouse later recognizes a damaged part.</p>
 
-<p>An index entry per row would make the index as large as the data. ClickHouse groups the rows of a part into granules of up to 8,192 rows and indexes only the first row of each, plus the last row of the part. A granule is the smallest unit a query reads. A <code>202610</code> part with 1,000,000 rows, as merges produce over time, is Wide and has 123 granules, since 1,000,000 / 8,192 = 122.07 rounds up to 123.</p>
+<p>An index entry per row would make the index as large as the data. ClickHouse groups the rows of a part into granules of up to 8,192 rows and indexes only the first row of each, plus the last row of the part. A granule is the smallest unit a query reads. A <code>202610</code> part with 1,000,000 rows, as merges produce over time, is Wide and has 123 granules, since <code>1,000,000 / 8,192 = 122.07</code> rounds up to 123.</p>
 
 <img class="center-image-0 center-image-100" src="./assets/img/posts/clickhouse/clickhouse-granules.svg">
 
-<p>In a Wide part, each column is compressed in blocks of 64 KiB to 1 MiB. For every granule, a column's marks file records which compressed block holds the granule's first row and where in the decompressed block it starts. One compressed block can hold several granules: <code>duration</code> takes four bytes per row, so a granule of 8,192 rows takes 8,192 × 4 = 32,768 bytes. A block closes at the first granule boundary at or past 64 KiB, which is 2 × 32,768 = 65,536 bytes, so granules 0 and 1 share the first block, and mark 1 points to offset 32,768 inside it.</p>
+<p>In a Wide part, each column is compressed in blocks of 64 KiB to 1 MiB. For every granule, a column's marks file records which compressed block holds the granule's first row and where in the decompressed block it starts. One compressed block can hold several granules: <code>duration</code> takes four bytes per row, so a granule of 8,192 rows takes <code>8,192 × 4 = 32,768</code> bytes. A block closes at the first granule boundary at or past 64 KiB, which is <code>2 × 32,768 = 65,536</code> bytes, so granules 0 and 1 share the first block, and mark 1 points to offset 32,768 inside it.</p>
 
-<p>The result: the primary index of a billion-row table has 1,000,000,000 / 8,192 ≈ 122,071 entries, plus one for the last row. At 8 bytes per entry, four for <code>site_id</code> and four for <code>ts</code>, that is under 1 MiB, which fits in memory. The tradeoff: a query that needs a single row still reads and decompresses a whole granule.</p>
+<p>The result: the primary index of a billion-row table has <code>1,000,000,000 / 8,192 ≈ 122,071</code> entries, plus one for the last row. At 8 bytes per entry, four for <code>site_id</code> and four for <code>ts</code>, that is under 1 MiB, which fits in memory. The tradeoff: a query that needs a single row still reads and decompresses a whole granule.</p>
 
 <details class="text-container"><summary class="p"> &nbsp;Relevant Settings</summary>
 <pre><code>min_bytes_for_wide_part,
@@ -417,7 +423,7 @@ max_compress_block_size
 <li><p>Through its Keeper client, <code>s1-r1</code> asks Keeper for a block number in partition <code>202610</code>. Numbers count per partition and start at 0. The same request checks that the hash of the whole inserted block's data, combined with the partition ID, has not been seen before.</p></li>
 <li><p>It renames the temporary directory to <code>202610_0_0_<span data-when="engine=mergetree">0</span><span data-when="engine=replacing" hidden>1</span></code>, and the <code>202611</code> part, numbered in its own partition, to <code>202611_0_0_<span data-when="engine=mergetree">0</span><span data-when="engine=replacing" hidden>1</span></code>.</p></li>
 <li><p>In one atomic Keeper request, it adds the part to the table's log for the other replicas, records the data hash, and lists the part under its own replica.</p></li>
-<li><p>Only when that request succeeds does the part become Active.</p></li>
+<li><p>Only when that request succeeds, the part become Active.</p></li>
 </ul>
 
 <img data-when="deployment=replicated;engine=mergetree" hidden class="center-image-0 center-image-100" src="./assets/img/posts/clickhouse/clickhouse-commit-replicated-mergetree.svg">
@@ -425,7 +431,7 @@ max_compress_block_size
 <img data-when="deployment=sharded;engine=mergetree" hidden class="center-image-0 center-image-100" src="./assets/img/posts/clickhouse/clickhouse-commit-sharded-mergetree.svg">
 <img data-when="deployment=sharded;engine=replacing" hidden class="center-image-0 center-image-100" src="./assets/img/posts/clickhouse/clickhouse-commit-sharded-replacing.svg">
 
-<p>The result: a client that retries after a timeout does not create duplicates, because the hash is already in Keeper and the block is skipped. A cleanup task on the schedule pool removes older hashes from Keeper, keeping the newest 10,000 and none created more than an hour before the newest one. The tradeoff: every part costs at least two Keeper round trips, one for the block number and one for the commit. If the connection to Keeper drops mid-commit, the replica reconnects and checks whether its part reached Keeper, and the insert fails with <code>UNKNOWN_STATUS_OF_INSERT</code> only if Keeper stays unreachable.</p>
+<p>The result: a client that retries after a timeout doesn't create duplicates, because the hash is already in the Keeper and the block is skipped. A cleanup task on the schedule pool removes older hashes from Keeper, keeping the newest 10,000 and none created more than an hour before the newest one. The tradeoff: every part costs atleast two Keeper round trips, one for the block number and one for the commit. If the connection to Keeper drops mid-commit, the replica reconnects and checks whether its part reached Keeper, and the insert fails with <code>UNKNOWN_STATUS_OF_INSERT</code> only if Keeper stays unreachable.</p>
 <p data-when="insert=async">In async mode, each buffered insert has its own hash, and the same request checks all of them. A retried insert is removed from the partition block, and the remaining rows are written.</p>
 
 <p data-when="deployment=sharded" hidden><code>s1-r1</code> commits its two parts under <code>/clickhouse/tables/1/events</code>, and the shard 2 replica that receives the row for site 7 commits its part under <code>/clickhouse/tables/2/events</code>.</p>
@@ -507,7 +513,7 @@ max_suspicious_broken_parts
 
 <h3>4.1. Merge Selection</h3>
 
-<p>Inserts keep adding parts, and a query has to check every part of the partitions it reads. Background merges keep the number of parts low by combining small parts into larger ones. Two more inserts<span data-when="insert=async">, flushed separately,</span> add parts to <code>202610</code><span data-when="deployment=sharded" hidden> on shard 2</span>: a view of the pricing page of site 7, and the 09:05 view of site 7 sent again with a corrected duration<span data-when="engine=replacing" hidden> and <code>ver</code> 2</span>.</p>
+<p>Inserts keep adding parts, and a query has to check every part of the partitions it reads. Background merges keep the number of parts low by combining small parts into larger ones. Consider two more inserts<span data-when="insert=async">, flushed separately,</span> add parts to <code>202610</code><span data-when="deployment=sharded" hidden> on shard 2</span>: a view of the pricing page of site 7, and the 09:05 view of site 7 sent again with a corrected duration<span data-when="engine=replacing" hidden> and <code>ver</code> 2</span>.</p>
 
 <pre><code>INSERT INTO <span data-when="deployment=single">events</span><span data-when="deployment=replicated" hidden>events</span><span data-when="deployment=sharded" hidden>events_distributed</span> VALUES ('2026-10-20 18:30:00', 7, 1004, '/pricing', 20<span data-when="engine=replacing" hidden>, 1</span>);
 INSERT INTO <span data-when="deployment=single">events</span><span data-when="deployment=replicated" hidden>events</span><span data-when="deployment=sharded" hidden>events_distributed</span> VALUES ('2026-10-14 09:05:00', 7, 1002, '/docs',    95<span data-when="engine=replacing" hidden>, 2</span>);
@@ -531,7 +537,7 @@ INSERT INTO <span data-when="deployment=single">events</span><span data-when="de
 
 <img class="center-image-0 center-image-100" src="./assets/img/posts/clickhouse/clickhouse-merge-formula.svg">
 
-<p>The required factor is 5 − 3 × min(1, a + p). The age term a = (age − 10 s) / (T − 10 s) uses the age of the youngest part, where T is one hour for a run under 1 MiB in total and grows with the logarithm of the run's size to 30 days at 100 GiB. The parts term p = (parts in the partition − 10) / 40 counts only above ten parts. Both terms stay between 0 and 1. The three small parts of <code>202610</code> are under 2 KiB each, so with 5 MiB added to each, their ratio is just under 3. Here p is 0, and the factor reaches three at 10 + 3,590 × 2/3 ≈ 2,403 seconds, about 40 minutes after the last insert, and the parts merge into <code><span data-when="deployment=single">202610_1_4_</span><span data-when="deployment=replicated" hidden>202610_0_2_</span><span data-when="deployment=sharded" hidden>202610_0_2_</span><span data-when="engine=mergetree">1</span><span data-when="engine=replacing" hidden>2</span></code>.</p>
+<p>The required factor is <code>5 − 3 × min(1, a + p)</code>. The age term <code>a = (age − 10 s) / (T − 10 s)</code> uses the age of the youngest part, where T is one hour for a run under 1 MiB in total and grows with the logarithm of the run's size to 30 days at 100 GiB. The parts term <code>p = (parts in the partition − 10) / 40</code> counts only above ten parts. Both terms stay between 0 and 1. The three small parts of <code>202610</code> are under 2 KiB each, so with 5 MiB added to each, their ratio is just under 3. Here p is 0, and the factor reaches three at <code>10 + 3,590 × 2/3 ≈ 2,403</code> seconds, about 40 minutes after the last insert, and the parts merge into <code><span data-when="deployment=single">202610_1_4_</span><span data-when="deployment=replicated" hidden>202610_0_2_</span><span data-when="deployment=sharded" hidden>202610_0_2_</span><span data-when="engine=mergetree">1</span><span data-when="engine=replacing" hidden>2</span></code>.</p>
 
 <p>The result: a part is merged only into a run two to five times its size, counted with the 5 MiB added to each part, which limits how often each row is rewritten. The tradeoff: <span data-when="deployment=single">when fewer than eight task slots of the merges and mutations executor are free</span><span data-when="deployment=replicated|sharded" hidden>when the replication queue holds more than 992 of its 1,000 allowed merges and mutations</span>, the size limit of new merges drops toward 1 MiB, so small merges keep running while large ones wait. Parts stop growing through merges at 150 GiB.</p>
 
@@ -621,7 +627,7 @@ vertical_merge_algorithm_min_rows_to_activate
 
 <p>The result: queries never see a half-finished merge and never lose a part they are reading.</p>
 
-<p>When inserts outpace merges, the number of active parts grows. When one partition of a table reaches 1,000 active parts, every insert into the table waits 1 s × (parts − 999) / 2,000, and at least 10 milliseconds. At 3,000 parts, inserts are rejected with <code>TOO_MANY_PARTS</code>. Neither happens when that partition's parts average over 1 GiB. <code>OPTIMIZE TABLE events FINAL</code> forces each partition into one part, regardless of the 150 GiB limit.</p>
+<p>When inserts outpace merges, the number of active parts grows. When one partition of a table reaches 1,000 active parts, every insert into the table waits <code>1 s × (parts − 999) / 2,000</code>, and at least 10 milliseconds. At 3,000 parts, inserts are rejected with <code>TOO_MANY_PARTS</code>. Neither happens when that partition's parts average over 1 GiB. <code>OPTIMIZE TABLE events FINAL</code> forces each partition into one part, regardless of the 150 GiB limit.</p>
 
 <details class="text-container"><summary class="p"> &nbsp;Relevant Settings</summary>
 <pre><code>old_parts_lifetime,
@@ -728,7 +734,7 @@ move_primary_key_columns_to_end_of_prewhere
 
 <h3>5.6. Rows Not Yet Combined and FINAL</h3>
 
-<p data-when="engine=mergetree"><code>MergeTree</code> does not combine rows and does not support <code>FINAL</code>, so the query counts both views of 09:05, before and after merges: three views and an average of (12 + 95 + 20) / 3 = 42.33 seconds.</p>
+<p data-when="engine=mergetree"><code>MergeTree</code> does not combine rows and does not support <code>FINAL</code>, so the query counts both views of 09:05, before and after merges: three views and an average of <code>(12 + 95 + 20) / 3 = 42.33</code> seconds.</p>
 
 <div data-when="engine=replacing" hidden>
 <p><code>ReplacingMergeTree</code> combines rows across parts only when the parts merge. Before the merge, the 09:05 view is in two parts, and the query counts it twice.</p>
@@ -737,7 +743,7 @@ move_primary_key_columns_to_end_of_prewhere
 
 <p><code>FINAL</code> makes the read do the merge's work. Rows from parts whose key ranges overlap are combined on the fly with the same rule as a merge, within each partition, and ranges that overlap nothing are read as they are when their part has level 1 or higher, because such a part is already combined.</p>
 
-<p>The result: correct counts before merges finish, two views and an average of (95 + 20) / 2 = 57.5 seconds. The tradeoff: the cost grows with the amount of overlapping data, and without <code>FINAL</code> the result is exact only after one merge has covered every part that holds a duplicate.<span data-when="deployment=sharded" hidden> Rows with the same key are always on the same shard, because <code>site_id</code> is the sharding key, so <code>FINAL</code> on each shard is enough.</span></p>
+<p>The result: correct counts before merges finish, two views and an average of <code>(95 + 20) / 2 = 57.5</code> seconds. The tradeoff: the cost grows with the amount of overlapping data, and without <code>FINAL</code> the result is exact only after one merge has covered every part that holds a duplicate.<span data-when="deployment=sharded" hidden> Rows with the same key are always on the same shard, because <code>site_id</code> is the sharding key, so <code>FINAL</code> on each shard is enough.</span></p>
 
 <details class="text-container"><summary class="p"> &nbsp;Relevant Settings</summary>
 <pre><code>final,
@@ -752,7 +758,7 @@ split_parts_ranges_into_intersecting_and_non_intersecting_final
 
 <p data-when="deployment!=sharded">The query runs on one server, so there are no shard results to combine.</p>
 
-<p data-when="deployment=sharded" hidden>The query engine on <code>s1-r1</code> merges the partial states of the two shards. <code>avg</code> travels as a sum and a count, so the average is computed only after the states of all shards are combined: shard 2 reports<span data-when="engine=replacing" hidden>, without <code>FINAL</code>,</span> a sum of 12 + 95 + 20 = 127 seconds and a count of 3, shard 1 reports nothing, and <code>s1-r1</code> computes 127 / 3 = 42.33.</p>
+<p data-when="deployment=sharded" hidden>The query engine on <code>s1-r1</code> merges the partial states of the two shards. <code>avg</code> travels as a sum and a count, so the average is computed only after the states of all shards are combined: shard 2 reports<span data-when="engine=replacing" hidden>, without <code>FINAL</code>,</span> a sum of <code>12 + 95 + 20 = 127</code> seconds and a count of 3, shard 1 reports nothing, and <code>s1-r1</code> computes <code>127 / 3 = 42.33</code>.</p>
 
 <h3>6. Updates and Deletes</h3>
 
@@ -875,7 +881,7 @@ metadata_type (disk config)
 <pre><code>ALTER TABLE events<span data-when="deployment=sharded" hidden> ON CLUSTER main</span> MODIFY TTL ts + INTERVAL 30 DAY TO VOLUME 'cold';
 </code></pre>
 
-<p>A move rule applies to whole parts: a part moves when its newest row passes the TTL, so rows of one part never end up on two volumes. By 2026-11-20, the merged <code>202610</code> part<span data-when="deployment=sharded" hidden> on shard 2</span>, whose newest view is from 2026-10-20, has moved to <code>cold</code>, because 2026-10-20 + 30 days = 2026-11-19 has passed. The <code>202611</code> part<span data-when="deployment=sharded" hidden> on shard 1</span>, whose newest view is from 2026-11-02, stays until 2026-11-02 + 30 days = 2026-12-02.<span data-when="deployment=sharded" hidden> On shard 1, the <code>202610</code> part holds only the 2026-10-14 view of site 42 and moves on 2026-10-14 + 30 days = 2026-11-13.</span></p>
+<p>A move rule applies to whole parts: a part moves when its newest row passes the TTL, so rows of one part never end up on two volumes. By 2026-11-20, the merged <code>202610</code> part<span data-when="deployment=sharded" hidden> on shard 2</span>, whose newest view is from 2026-10-20, has moved to <code>cold</code>, because <code>2026-10-20 + 30 days = 2026-11-19</code> has passed. The <code>202611</code> part<span data-when="deployment=sharded" hidden> on shard 1</span>, whose newest view is from 2026-11-02, stays until <code>2026-11-02 + 30 days = 2026-12-02</code>.<span data-when="deployment=sharded" hidden> On shard 1, the <code>202610</code> part holds only the 2026-10-14 view of site 42 and moves on <code>2026-10-14 + 30 days = 2026-11-13</code>.</span></p>
 
 <img class="center-image-0 center-image-100" src="./assets/img/posts/clickhouse/clickhouse-storage-ttl.svg">
 
