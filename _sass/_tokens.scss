@@ -1,8 +1,8 @@
 // Design tokens: the only place colours, fonts and sizes are defined.
 //
 // Theme: <html data-theme="light|dark"> is set before first paint by the inline
-// script in _includes/theme-init.html (saved choice, else the OS setting). Without
-// JavaScript, the OS setting applies through the prefers-color-scheme block below.
+// script in _includes/theme-init.html (saved choice, else light). The OS setting
+// is never used, and without JavaScript the site stays light.
 // Dark values follow Vercel's neutral greys (no blue tint).
 
 @mixin dark-tokens {
@@ -148,10 +148,4 @@
 
 :root[data-theme="dark"] {
   @include dark-tokens;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    @include dark-tokens;
-  }
 }

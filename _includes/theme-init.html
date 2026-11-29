@@ -19,14 +19,13 @@
       return css ? 'data:text/css;charset=utf-8,' + encodeURIComponent(css) : name;
     }
   };
-  // Runs before first paint: picks the theme (saved choice, else the OS setting)
+  // Runs before first paint: picks the theme (saved choice, else light)
   // and, in dark mode, points SVG images at their dark palette (file.svg#dark,
   // see scripts/svg_theme.py) as the parser inserts them.
   (function () {
     var saved = null;
     try { saved = localStorage.getItem('theme'); } catch (e) {}
-    var theme = saved === 'light' || saved === 'dark' ? saved
-      : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var theme = saved === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', theme);
     if (theme !== 'dark' || !window.MutationObserver) return;
     var mark = function (img) {

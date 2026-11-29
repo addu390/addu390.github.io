@@ -60,17 +60,6 @@
     apply(current() === 'dark' ? 'light' : 'dark', true);
   });
 
-  // Follow OS changes until the reader picks a theme.
-  if (window.matchMedia) {
-    var query = matchMedia('(prefers-color-scheme: dark)');
-    var onChange = function (e) {
-      var saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (err) {}
-      if (!saved) apply(e.matches ? 'dark' : 'light', false);
-    };
-    if (query.addEventListener) query.addEventListener('change', onChange);
-  }
-
   // Images added later (sliders, zoom overlay) and src swaps.
   new MutationObserver(function (records) {
     var theme = current();
